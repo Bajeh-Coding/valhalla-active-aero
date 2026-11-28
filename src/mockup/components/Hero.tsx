@@ -1,12 +1,17 @@
 import { HERO_IMAGE } from '../data/chapters'
 import { HeroTypewriter } from './HeroTypewriter'
 
+interface HeroProps {
+  /** True once BootSplash has revealed the main talk. */
+  talkReady?: boolean
+}
+
 /**
  * First viewport: thematic brand title + one supporting line.
  * Valhalla is the full-bleed visual plane — never the page title.
  * Type: AstonMartinFlare (display) / AstonMartinSans (UI) — same as AM Valhalla page.
  */
-export function Hero() {
+export function Hero({ talkReady = false }: HeroProps) {
   return (
     <header
       id="hero"
@@ -36,7 +41,7 @@ export function Hero() {
         </h1>
 
         {/* Experiment: terminal typewriter — revert by restoring plain <p> + deleting HeroTypewriter */}
-        <HeroTypewriter />
+        <HeroTypewriter ready={talkReady} />
       </div>
 
       <div

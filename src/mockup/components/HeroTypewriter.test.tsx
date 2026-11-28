@@ -26,20 +26,52 @@ describe('HeroTypewriter', () => {
     vi.restoreAllMocks()
   })
 
-  it('shows full copy immediately when reduced motion is preferred', () => {
+  it('stays empty until ready even after the start delay', () => {
+    mockMatchMedia(false)
+    render(<HeroTypewriter ready={false} />)
+    const el = screen.getByTestId('hero-typewriter')
+    expect(el.textContent).toBe('')
+
+    act(() => {
+      vi.advanceTimersByTime(900 + HERO_SUPPORTING_LINE.length * 28 + 100)
+    })
+    expect(el.textContent).toBe('')
+    expect(el.querySelector('.hero-typewriter-cursor')).toBeNull()
+  })
+
+  it('shows full copy immediately when reduced motion is preferred and ready', () => {
     mockMatchMedia(true)
-    render(<HeroTypewriter />)
+    render(<HeroTypewriter ready />)
     const el = screen.getByTestId('hero-typewriter')
     expect(el.getAttribute('aria-label')).toBe(HERO_SUPPORTING_LINE)
     expect(el.textContent).toBe(HERO_SUPPORTING_LINE)
     expect(el.querySelector('.hero-typewriter-cursor')).toBeNull()
   })
 
-  it('types the supporting line after delay, then keeps it', () => {
-    mockMatchMedia(false)
-    render(<HeroTypewriter />)
+  it('keeps reduced-motion copy hidden until ready', () => {
+    mockMatchMedia(true)
+    const { rerender } = render(<HeroTypewriter ready={false} />)
     const el = screen.getByTestId('hero-typewriter')
     expect(el.textContent).toBe('')
+
+    rerender(<HeroTypewriter ready />)
+    expect(el.textContent).toBe(HERO_SUPPORTING_LINE)
+  })
+
+  it('types the supporting line after ready + delay, then keeps it', () => {
+    mockMatchMedia(false)
+    const { rerender } = render(<HeroTypewriter ready={false} />)
+    const el = screen.getByTestId('hero-typewriter')
+    expect(el.textContent).toBe('')
+
+    act(() => {
+      vi.advanceTimersByTime(900)
+    })
+    expect(el.textContent).toBe('')
+
+    rerender(<HeroTypewriter ready />)
+    expect(el.textContent).toBe('')
+    expect(el.querySelector('.hero-typewriter-cursor')).not.toBeNull()
 
     act(() => {
       vi.advanceTimersByTime(900)
