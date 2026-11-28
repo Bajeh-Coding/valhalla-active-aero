@@ -118,15 +118,12 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     actionTitle:
       'Downforce Increases Tire Grip (Fy,max = μ * Fz) Without Adding Inertial Mass',
     headline: 'Cadrul Teoretic — Fizica Aerodinamicii și Limitele Pasive',
+    /** Cap 2: no label under title; bullets = Bajeh Fy,max / FD / FL copy (no • in strings — UI dots). */
     bullets: [
-      'Forța laterală la anvelopă e limitată de aderență: Fy,max = μ * Fz. Sistemele tradiționale nu pot depăși această limită când anvelopa se saturează.',
-      'La viteze mari, peste 50% din energia vehiculului e consumată pentru învingerea rezistenței aerodinamice FD.',
-      'Până la 2 Hz, tranzițiile aerodinamice sunt cvasi-statice — superpoziție liniară a forțelor.',
-    ],
-    equations: [
-      'FD = 0.5 * ρ * v² * A * CD  [N]',
-      'FL = 0.5 * ρ * v² * A * |CL|  [N]',
-      'Fy,max = μ * Fz',
+      'Limita Fizică Pasivă: Forța laterală la anvelopă este limitată strict de aderență: Fy,max = μ * Fz. Sistemele tradiționale nu pot depăși această limită când anvelopa se saturează.',
+      'Ecuațiile Fundamentale ale Forțelor Aerodinamice:',
+      'Forța de Rezistență (Drag): FD = 0.5 * ρ * v² * A * CD  [N]',
+      'Forța de Apăsare (Downforce): FL = 0.5 * ρ * v² * A * |CL|  [N]',
     ],
     image: {
       src: '/images/am-official/am-ch06-regimuri.jpg',
