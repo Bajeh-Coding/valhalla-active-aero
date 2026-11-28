@@ -133,17 +133,38 @@ input[type="range"].aero-range::-moz-range-thumb {
   animation: luxury-breathe 3.2s ease-in-out infinite;
 }
 
+/*
+  Between-chapter enter — dark luxury, not gimmicky:
+  soft rise + barely-perceptible scale + bottom clip unveil.
+  IntersectionObserver (MockupTalk) toggles .is-revealed; nav jumps
+  and Cap 01 post-splash force-reveal skip waiting on IO.
+*/
 .chapter-reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  clip-path: inset(0 0 14% 0);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .chapter-reveal.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+/* Full-bleed media: slightly longer clip so the plane unveils into the void. */
+.chapter-reveal.chapter-media-reveal {
+  transform: translate3d(0, 18px, 0) scale(1.02);
+  clip-path: inset(10% 0 0 0);
+  transition-duration: 1.05s, 1.15s, 1.2s;
+}
+
+.chapter-reveal.chapter-media-reveal.is-revealed {
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
 }
 
 /* Native chart draw-in — bars/areas/markers (lines use stroke-dashoffset in JS) */
@@ -205,9 +226,11 @@ input[type="range"].aero-range::-moz-range-thumb {
     opacity: 0.5;
   }
 
-  .chapter-reveal {
+  .chapter-reveal,
+  .chapter-reveal.chapter-media-reveal {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
 

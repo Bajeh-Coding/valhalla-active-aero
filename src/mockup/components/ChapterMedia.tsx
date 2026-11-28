@@ -14,8 +14,14 @@ export function ChapterMedia({ chapter, priority = false }: ChapterMediaProps) {
     ? 'aspect-[16/9] max-h-[38vh] md:aspect-[2/1] md:max-h-[42vh]'
     : 'aspect-[16/10] md:aspect-[21/9]'
 
+  // Cap 01 media starts revealed (LCP + title-first viewport). Later chapters
+  // enter via the shared .chapter-reveal IntersectionObserver path.
+  const revealClass = priority
+    ? 'chapter-reveal chapter-media-reveal is-revealed'
+    : 'chapter-reveal chapter-media-reveal'
+
   return (
-    <div className={`relative w-full overflow-hidden ${bandClass}`}>
+    <div className={`relative w-full overflow-hidden ${revealClass} ${bandClass}`}>
       <img
         src={chapter.image.src}
         alt=""
