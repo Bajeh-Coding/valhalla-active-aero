@@ -118,12 +118,12 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     actionTitle:
       'Downforce Increases Tire Grip (Fy,max = μ * Fz) Without Adding Inertial Mass',
     headline: 'Cadrul Teoretic — Fizica Aerodinamicii și Limitele Pasive',
-    /** Cap 2: no label under title; bullets = Bajeh Fy,max / FD / FL copy (no • in strings — UI dots). */
+    /** Cap 2: no label under title; exactly 4 Bajeh bullets (no leading • — UI dots; nested • only under item 2). */
     bullets: [
       'Limita Fizică Pasivă: Forța laterală la anvelopă este limitată strict de aderență: Fy,max = μ * Fz. Sistemele tradiționale nu pot depăși această limită când anvelopa se saturează.',
-      'Ecuațiile Fundamentale ale Forțelor Aerodinamice:',
-      'Forța de Rezistență (Drag): FD = 0.5 * ρ * v² * A * CD  [N]',
-      'Forța de Apăsare (Downforce): FL = 0.5 * ρ * v² * A * |CL|  [N]',
+      'Ecuațiile Fundamentale ale Forțelor Aerodinamice:\n• Forța de Rezistență (Drag): FD = 0.5 * ρ * v² * A * CD  [N]\n• Forța de Apăsare (Downforce): FL = 0.5 * ρ * v² * A * |CL|  [N]',
+      'Penalizarea Energetică a Drag-ului: La viteze mari, peste 50% din energia vehiculului este consumată pentru învingerea rezistenței aerodinamice FD.',
+      'Ipoteza Regimului Cvasi-Static: Până la o frecvență de acționare de 2 Hz, tranzițiile aerodinamice sunt cvasi-statice, permițând superpoziția liniară a forțelor.',
     ],
     image: {
       src: '/images/am-official/am-ch06-regimuri.jpg',

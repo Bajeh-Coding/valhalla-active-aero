@@ -67,7 +67,7 @@ export function ChapterSection({
                   className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-aero-amr"
                   aria-hidden
                 />
-                <span>{line}</span>
+                <span className="whitespace-pre-line">{line}</span>
               </li>
             ))}
           </ul>
