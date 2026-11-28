@@ -141,7 +141,7 @@ export function Valhalla3D({
         </p>
       </div>
 
-      <div className="valhalla-stage relative aspect-[16/10] w-full md:aspect-[21/11]">
+      <div className="valhalla-stage relative aspect-[16/10] min-h-[280px] w-full sm:min-h-[340px] md:aspect-[16/9] md:min-h-[420px] lg:min-h-[480px]">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
