@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { MockChapter } from '../data/chapters'
 import { Cap05SimulatorSlot } from './Cap05SimulatorSlot'
 import { AeroSurfaces } from './AeroSurfaces'
@@ -38,28 +39,56 @@ export function ChapterSection({
       ? 'max-w-[920px]'
       : 'max-w-[640px]'
 
+  /** Fixed stagger indices (no render-time mutation — Strict Mode safe). */
+  const bodyBase = hideLabel ? 2 : 3
+  const ri = {
+    number: 0,
+    headline: 1,
+    label: 2,
+    bullets: bodyBase,
+    equations: bodyBase,
+    summary: bodyBase,
+    dof: bodyBase + 1,
+    specs: bodyBase + 2,
+    modes: bodyBase + 1,
+    kpi: bodyBase,
+    refs: bodyBase + 1,
+  } as const
+  const revealStyle = (i: number): CSSProperties =>
+    ({ ['--reveal-i' as string]: i })
+
   const mainColumn = (
     <>
-      <div className={`chapter-reveal ${hasSurfaces ? '' : titleWidth}`}>
-        <p className="font-display text-sm font-normal tracking-normal text-aero-lime/85">
+      <div
+        className={`chapter-reveal chapter-reveal-stagger ${hasSurfaces ? '' : titleWidth}`}
+      >
+        <p
+          className="chapter-reveal-item font-display text-sm font-normal tracking-normal text-aero-lime/85"
+          style={revealStyle(ri.number)}
+        >
           {n}
         </p>
         <h2
-          className={`font-display text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory ${
+          className={`chapter-reveal-item font-display text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory ${
             titleOnly ? 'mt-2' : 'mt-3'
           }`}
+          style={revealStyle(ri.headline)}
         >
           {chapter.headline}
         </h2>
         {!hideLabel ? (
-          <p className="font-ui mt-4 text-[12px] font-medium tracking-[0.55px] text-aero-mist/60 uppercase">
+          <p
+            className="chapter-reveal-item font-ui mt-4 text-[12px] font-medium tracking-[0.55px] text-aero-mist/60 uppercase"
+            style={revealStyle(ri.label)}
+          >
             {chapter.label}
           </p>
         ) : null}
 
         {hasBullets ? (
           <ul
-            className="mt-8 max-w-[720px] space-y-3"
+            className="chapter-reveal-item mt-8 max-w-[720px] space-y-3"
+            style={revealStyle(ri.bullets)}
             data-testid={`chapter-${chapter.id}-bullets`}
           >
             {chapter.bullets.map((line) => (
@@ -79,7 +108,8 @@ export function ChapterSection({
 
         {hasEquations ? (
           <ul
-            className="mt-8 max-w-[640px] space-y-2 border-t border-aero-ivory/10 pt-6"
+            className="chapter-reveal-item mt-8 max-w-[640px] space-y-2 border-t border-aero-ivory/10 pt-6"
+            style={revealStyle(ri.equations)}
             data-testid={`chapter-${chapter.id}-equations`}
             aria-label="Ecuații"
           >
@@ -96,7 +126,8 @@ export function ChapterSection({
 
         {hasSummary && !hasBullets ? (
           <ol
-            className="mt-10 max-w-[720px] space-y-3"
+            className="chapter-reveal-item mt-10 max-w-[720px] space-y-3"
+            style={revealStyle(ri.summary)}
             data-testid={`chapter-${chapter.id}-summary`}
           >
             {chapter.summary!.map((line, i) => (
@@ -112,7 +143,8 @@ export function ChapterSection({
 
         {hasDof ? (
           <ul
-            className="mt-10 max-w-[640px] space-y-3 border-t border-aero-ivory/10 pt-8"
+            className="chapter-reveal-item mt-10 max-w-[640px] space-y-3 border-t border-aero-ivory/10 pt-8"
+            style={revealStyle(ri.dof)}
             aria-label="Distribuție 14 DOF"
             data-testid={`chapter-${chapter.id}-dof`}
           >
@@ -134,7 +166,8 @@ export function ChapterSection({
 
         {hasSpecs ? (
           <div
-            className="mt-10 max-w-[720px] border-t border-aero-ivory/10 pt-8"
+            className="chapter-reveal-item mt-10 max-w-[720px] border-t border-aero-ivory/10 pt-8"
+            style={revealStyle(ri.specs)}
             data-testid={`chapter-${chapter.id}-specs`}
           >
             <p className="font-ui mb-5 text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
@@ -165,7 +198,8 @@ export function ChapterSection({
 
         {hasModeColumns ? (
           <div
-            className="mt-12 max-w-[1000px] border-t border-aero-ivory/10 pt-8"
+            className="chapter-reveal-item mt-12 max-w-[1000px] border-t border-aero-ivory/10 pt-8"
+            style={revealStyle(ri.modes)}
             data-testid={`chapter-${chapter.id}-modes`}
           >
             <p className="font-ui mb-6 text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
@@ -224,7 +258,8 @@ export function ChapterSection({
 
         {hasKpi ? (
           <div
-            className="mt-10 max-w-[800px] border-t border-aero-ivory/10 pt-8"
+            className="chapter-reveal-item mt-10 max-w-[800px] border-t border-aero-ivory/10 pt-8"
+            style={revealStyle(ri.kpi)}
             data-testid={`chapter-${chapter.id}-kpi`}
           >
             <p className="font-ui mb-5 text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
@@ -265,7 +300,8 @@ export function ChapterSection({
 
         {hasRefs ? (
           <div
-            className="mt-10 max-w-[720px] border-t border-aero-ivory/10 pt-8"
+            className="chapter-reveal-item mt-10 max-w-[720px] border-t border-aero-ivory/10 pt-8"
+            style={revealStyle(ri.refs)}
             data-testid={`chapter-${chapter.id}-references`}
           >
             <p className="font-ui mb-4 text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">

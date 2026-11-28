@@ -12,8 +12,9 @@ interface MockupTalkProps {
 
 /**
  * Luxury scientific presentation — 10 guide chapters (simulator inside Cap 05).
- * Lands on Cap 01 after boot splash. Motions: clip/scale/fade chapter enter on
- * scroll (CSS + IntersectionObserver), nav scrollspy; reduced-motion = instant.
+ * Lands on Cap 01 after boot splash. Motions: spectacular opacity/blur/Y +
+ * clip wipe + staggered title/body + media parallax on scroll; number nav;
+ * reduced-motion = instant.
  */
 export function MockupTalk({ ready = false }: MockupTalkProps) {
   const rootRef = useRef<HTMLDivElement>(null)
