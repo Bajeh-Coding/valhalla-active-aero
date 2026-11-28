@@ -20,7 +20,7 @@ export default function App() {
         }}
         aria-hidden={!entered}
       >
-        <MockupTalk />
+        <MockupTalk ready={entered} />
       </div>
     </>
   )

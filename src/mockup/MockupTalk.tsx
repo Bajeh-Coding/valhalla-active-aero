@@ -4,11 +4,16 @@ import { ChapterSection } from './components/ChapterSection'
 import { Hero } from './components/Hero'
 import { MOCK_CHAPTERS } from './data/chapters'
 
+interface MockupTalkProps {
+  /** True once BootSplash has revealed this shell (exit crossfade). */
+  ready?: boolean
+}
+
 /**
  * Luxury scientific presentation — 10 guide chapters (simulator inside Cap 05).
  * Motions: hero ambient scale, chapter reveal on scroll, nav scrollspy underline.
  */
-export function MockupTalk() {
+export function MockupTalk({ ready = false }: MockupTalkProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const [activeId, setActiveId] = useState('')
   const [navSolid, setNavSolid] = useState(false)
@@ -109,7 +114,7 @@ export function MockupTalk() {
         onSelect={onSelect}
       />
 
-      <Hero />
+      <Hero talkReady={ready} />
 
       <main>
         {MOCK_CHAPTERS.map((chapter) => (

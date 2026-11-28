@@ -5,7 +5,7 @@ export const HERO_SUPPORTING_LINE =
   'De la modelul 14 DOF la controlul în timp real — un fir narativ despre forța aerului ca limbaj de performanță.'
 
 const CHAR_MS = 28
-/** Wait for title reveal (~1.1s) before typing. */
+/** Wait for title reveal (~1.1s) after the talk is shown before typing. */
 const START_DELAY_MS = 900
 
 function prefersReducedMotion(): boolean {
@@ -15,18 +15,27 @@ function prefersReducedMotion(): boolean {
   )
 }
 
+interface HeroTypewriterProps {
+  /** True once BootSplash has revealed the main talk (exit crossfade). */
+  ready?: boolean
+}
+
 /**
  * Terminal-style typewriter for the hero line under the title.
- * Isolated experiment — delete this file + Hero wiring to revert.
+ * Starts only after boot splash completes — delete this file + Hero wiring to revert.
  */
-export function HeroTypewriter() {
-  const [visible, setVisible] = useState(() =>
-    prefersReducedMotion() ? HERO_SUPPORTING_LINE.length : 0,
-  )
-  const [done, setDone] = useState(() => prefersReducedMotion())
+export function HeroTypewriter({ ready = false }: HeroTypewriterProps) {
+  const [visible, setVisible] = useState(0)
+  const [done, setDone] = useState(false)
   const reduced = prefersReducedMotion()
 
   useEffect(() => {
+    if (!ready) {
+      setVisible(0)
+      setDone(false)
+      return
+    }
+
     if (reduced) {
       setVisible(HERO_SUPPORTING_LINE.length)
       setDone(true)
@@ -50,7 +59,7 @@ export function HeroTypewriter() {
       window.clearTimeout(startId)
       window.clearInterval(intervalId)
     }
-  }, [reduced])
+  }, [ready, reduced])
 
   const shown = HERO_SUPPORTING_LINE.slice(0, visible)
 
@@ -61,7 +70,7 @@ export function HeroTypewriter() {
       aria-label={HERO_SUPPORTING_LINE}
     >
       <span aria-hidden>{shown}</span>
-      {!reduced && !done ? (
+      {!reduced && ready && !done ? (
         <span className="hero-typewriter-cursor" aria-hidden />
       ) : null}
     </p>
