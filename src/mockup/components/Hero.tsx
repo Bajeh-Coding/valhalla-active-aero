@@ -1,4 +1,5 @@
 import { HERO_IMAGE } from '../data/chapters'
+import { HeroTypewriter } from './HeroTypewriter'
 
 /**
  * First viewport: thematic brand title + one supporting line.
@@ -34,10 +35,8 @@ export function Hero() {
           Aerodinamică Activă
         </h1>
 
-        <p className="font-ui mt-6 max-w-[42ch] text-base font-normal leading-relaxed tracking-[0.55px] text-aero-mist/90 md:text-lg">
-          De la modelul 14 DOF la controlul în timp real — un fir narativ despre
-          forța aerului ca limbaj de performanță.
-        </p>
+        {/* Experiment: terminal typewriter — revert by restoring plain <p> + deleting HeroTypewriter */}
+        <HeroTypewriter />
       </div>
 
       <div
