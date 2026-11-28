@@ -302,7 +302,8 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     const chapter = page.getByTestId('chapter-state-machine')
     await expect(chapter).toBeVisible()
     await expect(chapter).toContainText(/State Machine|Logica Mecatronică/i)
-    await expect(page.getByTestId('nav-state-machine')).toContainText(/Stări/i)
+    // Top nav shows section numbers only (no titles).
+    await expect(page.getByTestId('nav-state-machine')).toHaveText(/^\s*5\s*$/)
 
     const slot = page.getByTestId('cap05-simulator-slot')
     await slot.scrollIntoViewIfNeeded()
