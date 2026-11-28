@@ -7,9 +7,14 @@ import { ChapterMedia } from './ChapterMedia'
 
 interface ChapterSectionProps {
   chapter: MockChapter
+  /** First chapter after splash — eager LCP media. */
+  priorityMedia?: boolean
 }
 
-export function ChapterSection({ chapter }: ChapterSectionProps) {
+export function ChapterSection({
+  chapter,
+  priorityMedia = false,
+}: ChapterSectionProps) {
   const n = String(chapter.number).padStart(2, '0')
   /** Cap 1: lime number + headline only — no label, body copy, or diagrams. */
   const titleOnly = chapter.number === 1
@@ -298,7 +303,7 @@ export function ChapterSection({ chapter }: ChapterSectionProps) {
       data-testid={`chapter-${chapter.id}`}
       className="chapter-section relative scroll-mt-16 border-t border-aero-ivory/6"
     >
-      <ChapterMedia chapter={chapter} />
+      <ChapterMedia chapter={chapter} priority={priorityMedia} />
 
       <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
         {hasSurfaces ? (

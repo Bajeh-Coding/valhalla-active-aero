@@ -66,27 +66,38 @@ test.describe('Boot splash', () => {
     await expect(page.getByTestId('boot-splash')).toHaveCount(0, {
       timeout: 3_000,
     })
-    await expect(page.getByTestId('mockup-hero')).toBeVisible()
+    await expect(page.getByTestId('chapter-cadru')).toBeVisible()
+    await expect(page.getByTestId('nav-cadru')).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
   })
 })
 
 test.describe('Mockup 10 capitole E2E (ghid)', () => {
-  test('boots hero without console errors', async ({ page }) => {
+  test('boots Cap 01 after splash without console errors', async ({ page }) => {
     const errors = await attachErrorTrap(page)
     await gotoApp(page)
 
-    await expect(page.getByTestId('mockup-hero')).toBeVisible()
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      /Aerodinamică Activă/i,
+    await expect(page.getByTestId('mockup-hero')).toHaveCount(0)
+    await expect(page.getByTestId('chapter-cadru')).toBeVisible()
+    await expect(page.getByTestId('chapter-cadru')).toContainText(
+      /Sisteme Integrate de Aerodinamică Activă/i,
     )
     await expect(page.getByTestId('chapter-nav')).toBeVisible()
+    await expect(page.getByTestId('nav-cadru')).toHaveText(/^\s*1\s*$/)
+    await expect(page.getByTestId('nav-cadru')).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
     await expect(
       page.locator('img[src*="/images/am-official/"]'),
     ).not.toHaveCount(0)
-    const h1Font = await page
-      .getByRole('heading', { level: 1 })
+    const h2Font = await page
+      .getByTestId('chapter-cadru')
+      .getByRole('heading', { level: 2 })
       .evaluate((el) => getComputedStyle(el).fontFamily)
-    expect(h1Font).toMatch(/AstonMartinFlare/)
+    expect(h2Font).toMatch(/AstonMartinFlare/)
 
     expect(errors, errors.join('\n')).toEqual([])
   })
