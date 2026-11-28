@@ -44,7 +44,11 @@ export function ChapterSection({
         <p className="font-display text-sm font-normal tracking-normal text-aero-lime/85">
           {n}
         </p>
-        <h2 className="font-display mt-3 text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory">
+        <h2
+          className={`font-display text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory ${
+            titleOnly ? 'mt-2' : 'mt-3'
+          }`}
+        >
           {chapter.headline}
         </h2>
         {!hideLabel ? (
@@ -307,7 +311,14 @@ export function ChapterSection({
     >
       <ChapterMedia chapter={chapter} priority={priorityMedia} />
 
-      <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
+      {/* Cap 1 title-only: tighter top padding so full headline sits in first viewport. */}
+      <div
+        className={
+          titleOnly
+            ? 'mx-auto max-w-[1400px] px-6 pt-5 pb-12 md:px-10 md:pt-6 md:pb-16'
+            : 'mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24'
+        }
+      >
         {hasSurfaces ? (
           <>
             {/*

@@ -102,6 +102,38 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
+  test('Cap 01 full title visible in first viewport without scroll', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await gotoApp(page)
+
+    expect(await page.evaluate(() => window.scrollY)).toBeLessThan(8)
+
+    const headline = page
+      .getByTestId('chapter-cadru')
+      .getByRole('heading', { level: 2 })
+    await expect(headline).toBeInViewport()
+
+    const fullyVisible = await headline.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return r.top >= 0 && r.bottom <= window.innerHeight
+    })
+    expect(fullyVisible).toBe(true)
+
+    // Mobile: same first-viewport guarantee.
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForTimeout(200)
+    expect(await page.evaluate(() => window.scrollY)).toBeLessThan(8)
+    await expect(headline).toBeInViewport()
+    const mobileFullyVisible = await headline.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return r.top >= 0 && r.bottom <= window.innerHeight
+    })
+    expect(mobileFullyVisible).toBe(true)
+  })
+
   test('renders all 10 guide chapters with required visuals', async ({
     page,
   }) => {

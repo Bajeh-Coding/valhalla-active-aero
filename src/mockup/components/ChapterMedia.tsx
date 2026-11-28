@@ -8,8 +8,14 @@ interface ChapterMediaProps {
 
 /** Full-bleed cinematic Valhalla plane — one image per chapter. */
 export function ChapterMedia({ chapter, priority = false }: ChapterMediaProps) {
+  // Cap 01 (priority): shorter band so lime number + headline fit in the
+  // first viewport after splash without scrolling.
+  const bandClass = priority
+    ? 'aspect-[16/9] max-h-[38vh] md:aspect-[2/1] md:max-h-[42vh]'
+    : 'aspect-[16/10] md:aspect-[21/9]'
+
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden md:aspect-[21/9]">
+    <div className={`relative w-full overflow-hidden ${bandClass}`}>
       <img
         src={chapter.image.src}
         alt=""
