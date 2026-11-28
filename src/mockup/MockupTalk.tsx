@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChapterNav } from './components/ChapterNav'
 import { ChapterSection } from './components/ChapterSection'
-import { Hero } from './components/Hero'
 import { MOCK_CHAPTERS } from './data/chapters'
+
+const FIRST_CHAPTER_ID = MOCK_CHAPTERS[0]?.id ?? ''
 
 interface MockupTalkProps {
   /** True once BootSplash has revealed this shell (exit crossfade). */
@@ -11,11 +12,11 @@ interface MockupTalkProps {
 
 /**
  * Luxury scientific presentation — 10 guide chapters (simulator inside Cap 05).
- * Motions: hero ambient scale, chapter reveal on scroll, nav scrollspy underline.
+ * Lands on Cap 01 after boot splash. Motions: chapter reveal on scroll, nav scrollspy.
  */
 export function MockupTalk({ ready = false }: MockupTalkProps) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const [activeId, setActiveId] = useState('')
+  const [activeId, setActiveId] = useState(FIRST_CHAPTER_ID)
   const [navSolid, setNavSolid] = useState(false)
 
   useEffect(() => {
@@ -49,8 +50,9 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
 
     sections.forEach((s) => observer.observe(s))
 
+    // Cap 01 is the first viewport — solidify nav after leaving its media band.
     const onScroll = () => {
-      setNavSolid(window.scrollY > window.innerHeight * 0.65)
+      setNavSolid(window.scrollY > window.innerHeight * 0.35)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -90,6 +92,22 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
     }
   }, [])
 
+  // After splash reveal, ensure Cap 01 body is visible (IO may miss while shell was opacity 0).
+  useEffect(() => {
+    if (!ready) return
+    const root = rootRef.current
+    if (!root) return
+    const first = root.querySelector<HTMLElement>(
+      `[data-chapter-id="${FIRST_CHAPTER_ID}"]`,
+    )
+    first?.querySelectorAll('.chapter-reveal').forEach((el) => {
+      el.classList.add('is-revealed')
+    })
+    if (window.scrollY < 8) {
+      setActiveId(FIRST_CHAPTER_ID)
+    }
+  }, [ready])
+
   const onSelect = useCallback((id: string) => {
     const section = document.getElementById(`chapter-${id}`)
     if (!section) return
@@ -114,11 +132,13 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
         onSelect={onSelect}
       />
 
-      <Hero talkReady={ready} />
-
       <main>
-        {MOCK_CHAPTERS.map((chapter) => (
-          <ChapterSection key={chapter.id} chapter={chapter} />
+        {MOCK_CHAPTERS.map((chapter, index) => (
+          <ChapterSection
+            key={chapter.id}
+            chapter={chapter}
+            priorityMedia={index === 0}
+          />
         ))}
       </main>
 

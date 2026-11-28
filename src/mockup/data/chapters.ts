@@ -548,10 +548,3 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     ],
   },
 ] as const
-
-export const HERO_IMAGE = {
-  src: '/images/am-official/am-hero.jpg',
-  objectPosition: '55% 45%',
-  sourceUrl:
-    'https://www.astonmartin.com/-/media/models---valhalla-2026-relaunch/valhalla-white-16x9-web.mp4 (frame @ 2s) — official hero video still',
-} as const
