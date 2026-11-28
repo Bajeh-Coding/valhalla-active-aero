@@ -410,6 +410,36 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await page.waitForTimeout(600)
     await expect(page.getByTestId('chapter-state-machine')).toBeInViewport()
 
+    // Nav force-reveals chapter + media so content is never a black void.
+    const revealed = page
+      .getByTestId('chapter-state-machine')
+      .locator('.chapter-reveal.is-revealed')
+    await expect(revealed.first()).toBeVisible()
+
+    expect(errors, errors.join('\n')).toEqual([])
+  })
+
+  test('scroll reveals next chapter with luxury enter (motion on)', async ({
+    page,
+  }) => {
+    const errors = await attachErrorTrap(page)
+    // Motion path (not reduced): clip/scale/fade via .chapter-reveal.
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await dismissBootSplash(page)
+    await expect(page.getByTestId('mockup-talk')).toBeVisible({
+      timeout: 30_000,
+    })
+    await page.waitForTimeout(700)
+
+    const kamm = page.getByTestId('chapter-kamm')
+    await kamm.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(900)
+
+    const titleReveal = kamm.locator('.chapter-reveal').first()
+    await expect(titleReveal).toHaveClass(/is-revealed/)
+    await expect(titleReveal).toBeVisible()
+
     expect(errors, errors.join('\n')).toEqual([])
   })
 
