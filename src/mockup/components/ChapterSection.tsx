@@ -43,7 +43,7 @@ export function ChapterSection({ chapter }: ChapterSectionProps) {
         </h2>
         {chapter.subtitle ? (
           <p
-            className="chapter-subtitle chapter-subtitle--neon font-ui mt-4 max-w-[720px] text-base leading-snug tracking-[0.35px] md:text-lg"
+            className="chapter-subtitle font-ui mt-3 max-w-[720px] text-[13px] font-medium leading-snug tracking-[0.35px] text-aero-amr/90 md:text-sm"
             data-testid={`chapter-${chapter.id}-subtitle`}
           >
             {chapter.subtitle}
