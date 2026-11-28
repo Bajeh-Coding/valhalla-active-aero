@@ -14,6 +14,7 @@ const INK = '#0b0e14'
 const IVORY = '#f8f7f4'
 const MIST = '#8b929a'
 const AMR = '#0a7a62'
+const AMR_DEEP = '#005949'
 const LIME = '#c4df00'
 const ZERO = 'rgb(232 228 220 / 0.28)'
 const FONT = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
@@ -381,77 +382,165 @@ export function StateMachineDiagram() {
   )
 }
 
-/** Cap 10 — Sinergie mecatronică. */
+/**
+ * Cap 09 — Sinergie mecatronică Nivel 4 (Slide 9 / Discuții).
+ * Guide nodes only: Aerodinamică Activă · Powertrain PHEV/EV · Torque Vectoring · Controller AI.
+ */
+const SYNERGY_BLOCKS = [
+  { x: 48, y: 36, t1: 'Aerodinamică', t2: 'Activă', hub: false },
+  { x: 280, y: 36, t1: 'Powertrain', t2: 'PHEV / EV', hub: false },
+  { x: 512, y: 36, t1: 'Torque', t2: 'Vectoring', hub: false },
+  { x: 280, y: 168, t1: 'Controller AI', t2: 'PI-ROM / NLP', hub: true },
+] as const
+
 export function SynergyBlockDiagram() {
+  const drawRef = useRef<HTMLElement>(null)
+  useChartDrawIn(drawRef)
+
+  const W = 720
+  const H = 300
+  const BW = 160
+  const BH = 72
+
   return (
     <figure
-      className="mt-10 max-w-[920px] border-t border-aero-ivory/10 pt-8"
+      ref={drawRef}
+      className="mt-10 max-w-[1000px] border-t border-aero-ivory/10 pt-8"
       data-testid="diagram-synergy"
     >
       <figcaption className="font-ui mb-5 text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
         Diagramă bloc — sinergie mecatronică Nivel 4
       </figcaption>
-      <svg
-        viewBox="0 0 720 260"
-        className="w-full"
-        role="img"
-        aria-label="Interconectare: Active Aero, Powertrain, Torque Vectoring, Controller AI"
-      >
-        <rect width="720" height="260" fill="#0B0E14" rx="2" />
-        {[
-          { x: 40, y: 40, t1: 'Aerodinamică', t2: 'Activă' },
-          { x: 280, y: 40, t1: 'Powertrain', t2: 'PHEV / EV' },
-          { x: 520, y: 40, t1: 'Torque', t2: 'Vectoring' },
-          { x: 280, y: 160, t1: 'Controller AI', t2: 'PI-ROM / NLP' },
-        ].map((b) => (
-          <g key={b.t1 + b.t2}>
-            <rect
-              x={b.x}
-              y={b.y}
-              width="160"
-              height="64"
-              fill="none"
-              stroke="#005949"
-              strokeWidth="2"
-              rx="2"
-            />
-            <text
-              x={b.x + 80}
-              y={b.y + 28}
-              textAnchor="middle"
-              fill="#F5F2EA"
-              fontSize="12"
-              fontFamily="ui-monospace, monospace"
-            >
-              {b.t1}
-            </text>
-            <text
-              x={b.x + 80}
-              y={b.y + 46}
-              textAnchor="middle"
-              fill="#8A9099"
-              fontSize="11"
-              fontFamily="ui-monospace, monospace"
-            >
-              {b.t2}
-            </text>
-          </g>
-        ))}
-        {/* Links to AI hub */}
-        <line x1="120" y1="104" x2="320" y2="160" stroke="#8A9099" strokeWidth="1.25" />
-        <line x1="360" y1="104" x2="360" y2="160" stroke="#005949" strokeWidth="1.5" />
-        <line x1="600" y1="104" x2="400" y2="160" stroke="#8A9099" strokeWidth="1.25" />
-        <text
-          x="360"
-          y="250"
-          textAnchor="middle"
-          fill="#8A9099"
-          fontSize="11"
-          fontFamily="ui-monospace, monospace"
+      <div className="overflow-hidden rounded-[2px] border border-aero-ivory/8 bg-aero-ink">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="h-auto w-full"
+          role="img"
+          aria-label="Interconectare: Aerodinamică Activă, Powertrain PHEV/EV, Torque Vectoring, Controller AI"
         >
-          Concurrent Engineering · șasiu + aero + software
-        </text>
-      </svg>
+          <title>Sinergie mecatronică Nivel 4 — Concurrent Engineering</title>
+          <rect width={W} height={H} fill={INK} />
+          <defs>
+            <marker
+              id="synergy-arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill={AMR} />
+            </marker>
+            <linearGradient id="synergy-hub-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgb(10 122 98 / 0.22)" />
+              <stop offset="100%" stopColor="rgb(0 89 73 / 0.08)" />
+            </linearGradient>
+          </defs>
+
+          {/* Links into Controller AI hub — draw-in via useChartDrawIn */}
+          <line
+            data-chart-line
+            x1={48 + BW / 2}
+            y1={36 + BH}
+            x2={280 + 36}
+            y2={168}
+            stroke="rgb(139 146 154 / 0.55)"
+            strokeWidth={1.5}
+            markerEnd="url(#synergy-arrow)"
+          />
+          <line
+            data-chart-line
+            x1={280 + BW / 2}
+            y1={36 + BH}
+            x2={280 + BW / 2}
+            y2={168}
+            stroke={AMR}
+            strokeWidth={2}
+            markerEnd="url(#synergy-arrow)"
+          />
+          <line
+            data-chart-line
+            x1={512 + BW / 2}
+            y1={36 + BH}
+            x2={280 + BW - 36}
+            y2={168}
+            stroke="rgb(139 146 154 / 0.55)"
+            strokeWidth={1.5}
+            markerEnd="url(#synergy-arrow)"
+          />
+
+          {SYNERGY_BLOCKS.map((b, i) => (
+            <g
+              key={b.t1 + b.t2}
+              data-chart-marker
+              style={{ transitionDelay: `${0.35 + i * 0.08}s` }}
+            >
+              <rect
+                x={b.x}
+                y={b.y}
+                width={BW}
+                height={BH}
+                fill={b.hub ? 'url(#synergy-hub-fill)' : 'rgb(232 228 220 / 0.03)'}
+                stroke={b.hub ? AMR : AMR_DEEP}
+                strokeWidth={b.hub ? 2.25 : 1.75}
+                rx={2}
+              />
+              {b.hub ? (
+                <rect
+                  x={b.x}
+                  y={b.y}
+                  width={3}
+                  height={BH}
+                  fill={LIME}
+                  opacity={0.85}
+                />
+              ) : (
+                <rect
+                  x={b.x}
+                  y={b.y}
+                  width={BW}
+                  height={1.5}
+                  fill={AMR}
+                  opacity={0.7}
+                />
+              )}
+              <text
+                x={b.x + BW / 2}
+                y={b.y + 30}
+                textAnchor="middle"
+                fill={IVORY}
+                fontSize={13}
+                fontFamily={FONT}
+              >
+                {b.t1}
+              </text>
+              <text
+                x={b.x + BW / 2}
+                y={b.y + 50}
+                textAnchor="middle"
+                fill={b.hub ? AMR : MIST}
+                fontSize={11}
+                fontFamily={FONT}
+              >
+                {b.t2}
+              </text>
+            </g>
+          ))}
+
+          <text
+            data-chart-label
+            x={W / 2}
+            y={H - 28}
+            textAnchor="middle"
+            fill={MIST}
+            fontSize={12}
+            fontFamily={FONT}
+          >
+            Concurrent Engineering · șasiu + aero + software
+          </text>
+        </svg>
+      </div>
     </figure>
   )
 }
