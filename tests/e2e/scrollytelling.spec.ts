@@ -124,18 +124,18 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await expect(kamm).toBeVisible()
     // Cap 2: no «Kamm» eyebrow under the title (diagram may still say Kamm).
     await expect(kamm.getByText('Kamm', { exact: true })).toHaveCount(0)
-    await expect(page.getByTestId('chapter-kamm-bullets')).toContainText(
-      /Limita Fizică Pasivă/,
+    const kammBullets = page.getByTestId('chapter-kamm-bullets')
+    await expect(kammBullets.locator('li')).toHaveCount(4)
+    await expect(kammBullets).toContainText(/Limita Fizică Pasivă/)
+    await expect(kammBullets).toContainText(/Fy,max = μ \* Fz/)
+    await expect(kammBullets).toContainText(
+      /Ecuațiile Fundamentale ale Forțelor Aerodinamice/,
     )
-    await expect(page.getByTestId('chapter-kamm-bullets')).toContainText(
-      /Fy,max = μ \* Fz/,
-    )
-    await expect(page.getByTestId('chapter-kamm-bullets')).toContainText(
-      /FD = 0\.5/,
-    )
-    await expect(page.getByTestId('chapter-kamm-bullets')).toContainText(
-      /FL = 0\.5/,
-    )
+    await expect(kammBullets).toContainText(/FD = 0\.5/)
+    await expect(kammBullets).toContainText(/FL = 0\.5/)
+    await expect(kammBullets).toContainText(/Penalizarea Energetică a Drag-ului/)
+    await expect(kammBullets).toContainText(/Ipoteza Regimului Cvasi-Static/)
+    await expect(kammBullets).toContainText(/2 Hz/)
     await expect(page.getByTestId('chapter-kamm-equations')).toHaveCount(0)
     await expect(page.getByTestId('diagram-kamm')).toBeVisible()
 
