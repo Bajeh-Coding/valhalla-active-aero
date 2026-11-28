@@ -18,6 +18,8 @@ export function ChapterSection({
   const n = String(chapter.number).padStart(2, '0')
   /** Cap 1: lime number + headline only — no label, body copy, or diagrams. */
   const titleOnly = chapter.number === 1
+  /** Cap 2: no «Kamm» (or other) label under the title. */
+  const hideLabel = titleOnly || chapter.number === 2
   const hasDof = !titleOnly && Boolean(chapter.dofBreakdown?.length)
   const hasSpecs = !titleOnly && Boolean(chapter.specs?.rows.length)
   const hasModeColumns = !titleOnly && Boolean(chapter.modeColumns?.length)
@@ -45,7 +47,7 @@ export function ChapterSection({
         <h2 className="font-display mt-3 text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory">
           {chapter.headline}
         </h2>
-        {!titleOnly ? (
+        {!hideLabel ? (
           <p className="font-ui mt-4 text-[12px] font-medium tracking-[0.55px] text-aero-mist/60 uppercase">
             {chapter.label}
           </p>
