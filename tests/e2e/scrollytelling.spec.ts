@@ -517,6 +517,7 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
       return { opacity: s.opacity, filter: s.filter, transition: s.transition }
     })
     expect(style.opacity).toBe('1')
+    // Prefer filter:none — blur(0) was left by weaker reduced-motion specificity.
     expect(style.filter === 'none' || style.filter === '').toBe(true)
 
     expect(errors, errors.join('\n')).toEqual([])

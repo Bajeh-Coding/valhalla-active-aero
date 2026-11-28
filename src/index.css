@@ -272,9 +272,13 @@ input[type="range"].aero-range::-moz-range-thumb {
   }
 
   .chapter-reveal,
+  .chapter-reveal.is-revealed,
   .chapter-reveal.chapter-media-reveal,
+  .chapter-reveal.chapter-media-reveal.is-revealed,
   .chapter-reveal.chapter-reveal-stagger > .chapter-reveal-item,
-  .chapter-reveal.chapter-media-reveal .chapter-parallax {
+  .chapter-reveal.chapter-reveal-stagger.is-revealed > .chapter-reveal-item,
+  .chapter-reveal.chapter-media-reveal .chapter-parallax,
+  .chapter-reveal.chapter-media-reveal.is-revealed .chapter-parallax {
     opacity: 1;
     transform: none;
     filter: none;
