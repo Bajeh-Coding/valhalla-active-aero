@@ -290,16 +290,16 @@ export function ChapterSection({ chapter }: ChapterSectionProps) {
 
       {/* Cap 05: simulator after mode table + state-machine diagram — dedicated slot file. */}
       {hasSimulator ? <Cap05SimulatorSlot /> : null}
-
-      {hasFigure ? (
-        <GuideChart
-          id={chapter.figure!.chartId}
-          caption={chapter.figure!.caption}
-          chapterId={chapter.id}
-        />
-      ) : null}
     </>
   )
+
+  const figureBlock = hasFigure ? (
+    <GuideChart
+      id={chapter.figure!.chartId}
+      caption={chapter.figure!.caption}
+      chapterId={chapter.id}
+    />
+  ) : null
 
   return (
     <section
@@ -312,19 +312,33 @@ export function ChapterSection({ chapter }: ChapterSectionProps) {
 
       <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
         {hasSurfaces ? (
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-            <div className="min-w-0 lg:col-span-7 lg:sticky lg:top-24">
-              {mainColumn}
+          <>
+            {/*
+              Cap 07: guide left (sticky) + official aero surfaces right.
+              Chart stays OUT of this grid so the surface rail finishes first —
+              downforce chart never traps inside / overlaps the scroll panel.
+            */}
+            <div
+              className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14"
+              data-testid={`chapter-${chapter.id}-aero-rail`}
+            >
+              <div className="min-w-0 lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
+                {mainColumn}
+              </div>
+              <div className="min-w-0 lg:col-span-5">
+                <AeroSurfaces
+                  surfaces={chapter.surfaces!}
+                  chapterId={chapter.id}
+                />
+              </div>
             </div>
-            <div className="min-w-0 lg:col-span-5">
-              <AeroSurfaces
-                surfaces={chapter.surfaces!}
-                chapterId={chapter.id}
-              />
-            </div>
-          </div>
+            {figureBlock}
+          </>
         ) : (
-          mainColumn
+          <>
+            {mainColumn}
+            {figureBlock}
+          </>
         )}
       </div>
     </section>
