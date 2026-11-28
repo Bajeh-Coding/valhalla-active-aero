@@ -32,26 +32,12 @@ export function ChapterSection({ chapter }: ChapterSectionProps) {
   const mainColumn = (
     <>
       <div className={`chapter-reveal ${hasSurfaces ? '' : titleWidth}`}>
-        <p className="font-ui text-[12px] font-medium tracking-[0.55px] text-aero-mist/55 uppercase">
-          {chapter.kicker}
-        </p>
-        <p className="font-display mt-4 text-sm font-normal tracking-normal text-aero-lime/85">
+        <p className="font-display text-sm font-normal tracking-normal text-aero-lime/85">
           {n}
         </p>
         <h2 className="font-display mt-3 text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory">
           {chapter.headline}
         </h2>
-        {chapter.subtitle ? (
-          <p
-            className="chapter-subtitle font-ui mt-3 max-w-[720px] text-[13px] font-medium leading-snug tracking-[0.35px] text-aero-amr/90 md:text-sm"
-            data-testid={`chapter-${chapter.id}-subtitle`}
-          >
-            {chapter.subtitle}
-          </p>
-        ) : null}
-        <p className="font-ui mt-3 max-w-[720px] text-[13px] font-medium leading-snug tracking-[0.35px] text-aero-amr/90 md:text-sm">
-          {chapter.actionTitle}
-        </p>
         <p className="font-ui mt-4 text-[12px] font-medium tracking-[0.55px] text-aero-mist/60 uppercase">
           {chapter.label}
         </p>
