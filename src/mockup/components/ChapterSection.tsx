@@ -11,19 +11,21 @@ interface ChapterSectionProps {
 
 export function ChapterSection({ chapter }: ChapterSectionProps) {
   const n = String(chapter.number).padStart(2, '0')
-  const hasDof = Boolean(chapter.dofBreakdown?.length)
-  const hasSpecs = Boolean(chapter.specs?.rows.length)
-  const hasModeColumns = Boolean(chapter.modeColumns?.length)
-  const hasEquations = Boolean(chapter.equations?.length)
-  const hasFigure = Boolean(chapter.figure)
-  const hasDiagrams = Boolean(chapter.diagrams?.length)
-  const hasKpi = Boolean(chapter.kpiTable?.rows.length)
-  const hasRefs = Boolean(chapter.references?.length)
-  const hasSimulator = Boolean(chapter.simulator)
-  const hasSummary = Boolean(chapter.summary?.length)
-  const hasBullets = Boolean(chapter.bullets?.length)
+  /** Cap 1: lime number + headline only — no label, body copy, or diagrams. */
+  const titleOnly = chapter.number === 1
+  const hasDof = !titleOnly && Boolean(chapter.dofBreakdown?.length)
+  const hasSpecs = !titleOnly && Boolean(chapter.specs?.rows.length)
+  const hasModeColumns = !titleOnly && Boolean(chapter.modeColumns?.length)
+  const hasEquations = !titleOnly && Boolean(chapter.equations?.length)
+  const hasFigure = !titleOnly && Boolean(chapter.figure)
+  const hasDiagrams = !titleOnly && Boolean(chapter.diagrams?.length)
+  const hasKpi = !titleOnly && Boolean(chapter.kpiTable?.rows.length)
+  const hasRefs = !titleOnly && Boolean(chapter.references?.length)
+  const hasSimulator = !titleOnly && Boolean(chapter.simulator)
+  const hasSummary = !titleOnly && Boolean(chapter.summary?.length)
+  const hasBullets = !titleOnly && Boolean(chapter.bullets?.length)
   /** Cap 07 only — content left / official aero surfaces panel right. */
-  const hasSurfaces = Boolean(chapter.surfaces?.length)
+  const hasSurfaces = !titleOnly && Boolean(chapter.surfaces?.length)
   const titleWidth =
     chapter.number >= 1 && chapter.number <= 10
       ? 'max-w-[920px]'
@@ -38,9 +40,11 @@ export function ChapterSection({ chapter }: ChapterSectionProps) {
         <h2 className="font-display mt-3 text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory">
           {chapter.headline}
         </h2>
-        <p className="font-ui mt-4 text-[12px] font-medium tracking-[0.55px] text-aero-mist/60 uppercase">
-          {chapter.label}
-        </p>
+        {!titleOnly ? (
+          <p className="font-ui mt-4 text-[12px] font-medium tracking-[0.55px] text-aero-mist/60 uppercase">
+            {chapter.label}
+          </p>
+        ) : null}
 
         {hasBullets ? (
           <ul

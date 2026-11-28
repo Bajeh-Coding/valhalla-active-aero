@@ -100,14 +100,8 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
       'Optimizing Hypercar Performance via Active Aerodynamics & Mechatronic Control',
     headline:
       'Sisteme Integrate de Aerodinamică Activă și Control Mecatronic pe Hypercar-ul Aston Martin Valhalla',
-    subtitle:
-      'De la simulări multicorp (14 DOF) și optimizare AI (PI-ROM) la modelul de serie PHEV 1,079 PS.',
-    bullets: [
-      'Politecnico di Torino — Inginerie Mecanică și Aerospațială, în parteneriat cu Aston Martin Lagonda Ltd.',
-      'Depășirea limitei de aderență a anvelopelor, fără masă inerțială adăugată.',
-      'Control mecatronic în trei stări: DRS, Aerobrake și MaxP Aero-Balance.',
-      'Predicție aerodinamică sub-milisecundă (< 0.1 ms) prin rețele neuronale (PI-ROM).',
-    ],
+    /** Cap 1 is title-only — no subtitle, bullets, diagrams, or other body copy. */
+    bullets: [],
     image: {
       src: '/images/am-official/am-ch01-intro.jpg',
       objectPosition: '50% 40%',
