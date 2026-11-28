@@ -56,7 +56,7 @@ export function Hero({ onExplore }: HeroProps) {
             onClick={onExplore}
             className="font-ui rounded-[2px] border border-aero-ivory/40 bg-white/10 px-7 py-3.5 text-base tracking-[0.55px] text-aero-ivory backdrop-blur-sm transition-colors hover:bg-white/20"
           >
-            Capitole
+            Cuprins
           </button>
         </div>
       </div>

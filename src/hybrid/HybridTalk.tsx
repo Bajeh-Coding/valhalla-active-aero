@@ -91,12 +91,12 @@ export function HybridTalk() {
 
       <footer className="border-t border-aero-signal/10 px-6 py-10 md:px-14 lg:px-24">
         <p className="font-ui text-[10px] tracking-[0.2em] text-aero-mist/70 uppercase">
-          Hybrid AM · SAE 2020-36-0079 · Valhalla industrial (Capitol 5)
+          Hybrid AM · SAE 2020-36-0079 · Valhalla industrial (05)
         </p>
         <p className="font-serif mt-3 max-w-2xl text-sm text-aero-mist/60">
-          Fotografii Valhalla: Wikimedia Commons (CC BY-SA). Capitolele 1–4 și 6
-          — doar S1; Capitolul 5 — surse publice Aston Martin, etichetate
-          industrial. Zero Unsplash. Graficele poartă argumentul.
+          Fotografii Valhalla: Wikimedia Commons (CC BY-SA). Secțiunile 1–4 și 6
+          — doar S1; 05 — surse publice Aston Martin, etichetate industrial.
+          Zero Unsplash. Graficele poartă argumentul.
         </p>
       </footer>
     </div>
