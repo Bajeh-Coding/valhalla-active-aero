@@ -124,65 +124,53 @@ function HotspotPopover({
   onClose: () => void
 }) {
   const titleId = useId()
-  const preferAbove = hotspot.y > 55
-  const clampLeft = Math.min(72, Math.max(18, hotspot.x))
 
-  let transform = preferAbove
-    ? 'translate(-50%, calc(-100% - 12px))'
-    : 'translate(-50%, 16px)'
-
-  if (hotspot.x < 28) {
-    transform = preferAbove
-      ? 'translate(-8%, calc(-100% - 12px))'
-      : 'translate(-8%, 16px)'
-  } else if (hotspot.x > 72) {
-    transform = preferAbove
-      ? 'translate(-92%, calc(-100% - 12px))'
-      : 'translate(-92%, 16px)'
-  }
-
+  // md+: large panel docked to the right of the viewer (not near the marker).
+  // <md: fixed viewport bottom sheet — Cap3 viewer is too short for an in-frame overlay.
   return (
     <div
       id={`dof-popover-${hotspot.id}`}
       role="dialog"
       aria-labelledby={titleId}
       data-testid={`dof-popover-${hotspot.id}`}
-      className="absolute z-30 w-[min(220px,70vw)] overflow-hidden border border-aero-ivory/12 bg-aero-ink/96 shadow-[0_16px_40px_rgb(0_0_0_/0.55)] backdrop-blur-md"
-      style={{
-        left: `${clampLeft}%`,
-        top: `${hotspot.y}%`,
-        transform,
-      }}
+      className={[
+        'z-40 flex flex-col overflow-hidden border border-aero-ivory/12',
+        'bg-aero-ink/97 shadow-[0_20px_48px_rgb(0_0_0_/0.6)] backdrop-blur-md',
+        // Mobile — fixed to the screen so body text stays readable
+        'fixed inset-x-3 bottom-3 top-auto max-h-[min(70vh,26rem)]',
+        // md+ — right-docked inside the diagram frame
+        'md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[min(26rem,42%)]',
+      ].join(' ')}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="relative h-[72px] overflow-hidden bg-aero-void">
+      <div className="relative h-[5.5rem] shrink-0 overflow-hidden bg-aero-void sm:h-[6.5rem] md:h-[10.5rem]">
         <img
           src={hotspot.photo}
           alt={hotspot.photoAlt}
           className="h-full w-full object-cover object-center"
           loading="lazy"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-aero-ink/75 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-aero-ink/80 via-transparent to-transparent" />
       </div>
-      <div className="px-3 py-2.5">
-        <div className="flex items-baseline justify-between gap-2">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex items-baseline justify-between gap-3">
           <p
             id={titleId}
-            className="font-ui text-[9px] font-medium tracking-[0.4px] text-aero-mist/70 uppercase"
+            className="font-ui text-[11px] font-medium tracking-[0.45px] text-aero-mist/75 uppercase sm:text-[12px]"
           >
             {hotspot.label}
           </p>
-          <p className="font-display shrink-0 text-[13px] tracking-normal text-aero-lime">
+          <p className="font-display shrink-0 text-[18px] tracking-normal text-aero-lime sm:text-[20px]">
             {hotspot.dof}
           </p>
         </div>
-        <p className="font-ui mt-1 text-[11px] leading-snug tracking-[0.3px] text-aero-ivory/90">
+        <p className="font-ui mt-2.5 text-[14px] leading-relaxed tracking-[0.25px] text-aero-ivory/92 sm:mt-3 sm:text-[15px] sm:leading-[1.65]">
           {hotspot.detail}
         </p>
         <button
           type="button"
           onClick={onClose}
-          className="font-ui mt-2 text-[9px] tracking-[0.35em] text-aero-mist/50 uppercase transition-colors hover:text-aero-ivory"
+          className="font-ui mt-4 shrink-0 self-start text-[10px] tracking-[0.35em] text-aero-mist/55 uppercase transition-colors hover:text-aero-ivory md:mt-auto md:pt-4 sm:text-[11px]"
         >
           Închide
         </button>
