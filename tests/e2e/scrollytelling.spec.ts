@@ -121,7 +121,23 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     })
     expect(fullyVisible).toBe(true)
 
-    // Mobile: same first-viewport guarantee.
+    // Cap 1 fills one screen — Cap 2 must not peek into the first viewport.
+    const cap2BelowFold = await page.evaluate(() => {
+      const cap1 = document.querySelector('[data-testid="chapter-cadru"]')
+      const cap2 = document.querySelector('[data-testid="chapter-kamm"]')
+      if (!(cap1 instanceof HTMLElement) || !(cap2 instanceof HTMLElement)) {
+        return false
+      }
+      const cap1Bottom = cap1.getBoundingClientRect().bottom
+      const cap2Top = cap2.getBoundingClientRect().top
+      return (
+        cap1Bottom >= window.innerHeight - 1 &&
+        cap2Top >= window.innerHeight - 1
+      )
+    })
+    expect(cap2BelowFold).toBe(true)
+
+    // Mobile: same first-viewport guarantee + Cap 2 below fold.
     await page.setViewportSize({ width: 390, height: 844 })
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForTimeout(200)
@@ -132,6 +148,18 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
       return r.top >= 0 && r.bottom <= window.innerHeight
     })
     expect(mobileFullyVisible).toBe(true)
+    const mobileCap2BelowFold = await page.evaluate(() => {
+      const cap1 = document.querySelector('[data-testid="chapter-cadru"]')
+      const cap2 = document.querySelector('[data-testid="chapter-kamm"]')
+      if (!(cap1 instanceof HTMLElement) || !(cap2 instanceof HTMLElement)) {
+        return false
+      }
+      return (
+        cap1.getBoundingClientRect().bottom >= window.innerHeight - 1 &&
+        cap2.getBoundingClientRect().top >= window.innerHeight - 1
+      )
+    })
+    expect(mobileCap2BelowFold).toBe(true)
   })
 
   test('renders all 10 guide chapters with required visuals', async ({
