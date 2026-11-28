@@ -17,7 +17,7 @@ export function ProgressRail({
   return (
     <nav
       className="pointer-events-none fixed top-0 right-0 left-0 z-40 flex justify-between px-4 pt-4 md:px-8"
-      aria-label="Navigare capitole"
+      aria-label="Navigare secțiuni"
       data-testid="progress-rail"
     >
       <p className="font-ui pointer-events-none text-[10px] tracking-[0.28em] text-aero-mist/60 uppercase">

@@ -25,7 +25,7 @@ export function ChapterNav({
           ? 'border-b border-aero-ivory/8 bg-aero-void/88 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent',
       )}
-      aria-label="Navigare capitole"
+      aria-label="Navigare secțiuni"
       data-testid="chapter-nav"
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 md:px-8">

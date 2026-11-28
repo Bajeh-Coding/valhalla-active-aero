@@ -95,7 +95,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'cadru',
     number: 1,
     label: 'Cadru',
-    kicker: 'Capitol 01 · Slide 1',
+    kicker: '01',
     actionTitle:
       'Optimizing Hypercar Performance via Active Aerodynamics & Mechatronic Control',
     headline:
@@ -120,7 +120,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'kamm',
     number: 2,
     label: 'Kamm',
-    kicker: 'Capitol 02 · Slide 2',
+    kicker: '02',
     actionTitle:
       'Downforce Increases Tire Grip (Fy,max = μ * Fz) Without Adding Inertial Mass',
     headline: 'Cadrul Teoretic — Fizica Aerodinamicii și Limitele Pasive',
@@ -147,7 +147,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'modelare-14dof',
     number: 3,
     label: '14 DOF',
-    kicker: 'Capitol 03 · Slide 3',
+    kicker: '03',
     actionTitle: '14 DOF Multibody Simulation Validates High-Speed Vehicle Stability',
     headline: 'Modelarea Dinamică Multicorp (14 DOF) & Platforma Virtuală',
     bullets: [
@@ -205,7 +205,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'pachet-aero',
     number: 4,
     label: 'Pachet',
-    kicker: 'Capitol 04 · Slide 4',
+    kicker: '04',
     actionTitle: 'Active Aero Package Resolves the High-Speed Understeer Paradox',
     headline: 'Pachetul Aerodinamic Activ — Splitter Binar & Eleron Continuous',
     bullets: [
@@ -231,7 +231,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'state-machine',
     number: 5,
     label: 'Stări',
-    kicker: 'Capitol 05 · Slide 5',
+    kicker: '05',
     actionTitle:
       'Three-State Mechatronic Controller Seamlessly Shifts Aero-Balance',
     headline: 'Logica Mecatronică de Control prin Stări (State Machine)',
@@ -298,7 +298,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'nurburgring',
     number: 6,
     label: 'DIL',
-    kicker: 'Capitol 06 · Slide 6',
+    kicker: '06',
     actionTitle: 'Active Aero Yields a Net -2.55s Lap Time Cut on Nürburgring GP',
     headline: 'Validarea pe Simulatorul Static DIL (Nürburgring GP)',
     bullets: [
@@ -326,7 +326,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'valhalla-serie',
     number: 7,
     label: 'Valhalla',
-    kicker: 'Capitol 07 · Slide 7',
+    kicker: '07',
     actionTitle:
       'Production Valhalla Delivers 1,079 PS and >600 kg Downforce at 240 km/h',
     headline: 'Transpunerea pe Modelul de Serie Aston Martin Valhalla (PHEV)',
@@ -444,7 +444,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'pi-rom',
     number: 8,
     label: 'PI-ROM',
-    kicker: 'Capitol 08 · Slide 8',
+    kicker: '08',
     actionTitle:
       'Physics-Informed Neural Model (PI-ROM) Enables <0.1 ms Closed-Loop Control',
     headline: 'Inteligența Artificială & Predicția în Timp Real (PI-ROM & NLP)',
@@ -475,7 +475,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'discutii',
     number: 9,
     label: 'Discuții',
-    kicker: 'Capitol 09 · Slide 9',
+    kicker: '09',
     actionTitle: 'Co-Design of Mechatronics & Aerodynamics Replaces Isolated Engineering',
     headline: 'Discuții & Implicații pentru Ingineria Auto Modernă',
     bullets: [
@@ -496,7 +496,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     id: 'concluzii',
     number: 10,
     label: 'Concluzii',
-    kicker: 'Capitol 10 · Slide 10',
+    kicker: '10',
     actionTitle: 'Active Aerodynamics Transforms Vehicle Dynamics & Track Confidence',
     headline: 'Concluzii Majore & Referințe Bibliografice',
     bullets: [

@@ -127,7 +127,7 @@ export function MockupTalk() {
             Aerodinamică Activă
           </p>
           <p className="font-ui text-[10px] tracking-[0.2em] text-aero-mist/40 uppercase">
-            10 capitole · ghid prezentare · simulator în Cap 05
+            10 secțiuni · ghid prezentare · simulator în 05
           </p>
         </div>
       </footer>
