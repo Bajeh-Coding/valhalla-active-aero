@@ -51,7 +51,6 @@ export function ActiveAeroSimulator() {
     speedKmh,
     throttlePct,
     brakePct,
-    ayG,
     aoaDeg,
     aoaDegEffective,
     splitter,
@@ -66,7 +65,6 @@ export function ActiveAeroSimulator() {
     setSpeedKmh,
     setThrottlePct,
     setBrakePct,
-    setAyG,
     setAoaDeg,
   } = useAeroStore()
 
@@ -103,7 +101,7 @@ export function ActiveAeroSimulator() {
 
   return (
     <div
-      className="mt-12 w-full max-w-[1100px] border-t border-aero-ivory/10 pt-10"
+      className="mt-12 w-full max-w-[1400px] border-t border-aero-ivory/10 pt-10"
       data-testid="active-aero-simulator"
     >
       <p className="font-ui mb-6 max-w-[720px] text-[11px] leading-relaxed tracking-[0.35px] text-aero-mist/55">
@@ -112,55 +110,70 @@ export function ActiveAeroSimulator() {
         (N) apar doar la ancora Table 3 @ {TABLE3_SPEED_KMH} km/h.
       </p>
 
-      {/* Program picker */}
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label="Program Active Aero"
-      >
-        {PROGRAMS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            data-testid={`sim-mode-${p.id}`}
-            title={p.hint}
-            onClick={() => {
-              applyModeSetpoints(p.id)
-              // Seed gates so the selected program can engage when relevant.
-              if (p.id === 'DRS') {
-                setThrottlePct(Math.max(throttlePct, DRS_TRIGGERS.minThrottlePct))
-                setBrakePct(0)
-                if (speedKmh < DRS_TRIGGERS.minSpeedKmh) {
-                  setSpeedKmh(DRS_TRIGGERS.wingRampEndKmh)
-                }
-              }
-              if (p.id === 'AEROBRAKE') {
-                setBrakePct(
-                  Math.max(brakePct, AEROBRAKE_TRIGGERS.minBrakePct),
-                )
-                if (speedKmh < AEROBRAKE_TRIGGERS.minSpeedKmh) {
-                  setSpeedKmh(160)
-                }
-              }
-              if (p.id === 'MAXP' || p.id === 'STANDARD') {
-                setBrakePct(0)
-              }
-            }}
-            className={cn(
-              'font-ui px-3 py-2 text-[11px] tracking-[0.14em] uppercase transition-colors',
-              requestedMode === p.id
-                ? 'bg-aero-amr text-aero-ivory'
-                : 'text-aero-mist/60 hover:text-aero-ivory',
-            )}
+      {/*
+        Left: mode cards + speed/pedal controls (stay clickable).
+        Right: 3D stage only — larger share of the row.
+      */}
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(260px,0.72fr)_minmax(0,1.55fr)] lg:gap-10">
+        <div className="min-w-0 space-y-5">
+          {/* Program / mode cards */}
+          <div
+            className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2"
+            role="group"
+            aria-label="Program Active Aero"
           >
-            {p.label}
-          </button>
-        ))}
-      </div>
+            {PROGRAMS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                data-testid={`sim-mode-${p.id}`}
+                title={p.hint}
+                onClick={() => {
+                  applyModeSetpoints(p.id)
+                  // Seed gates so the selected program can engage when relevant.
+                  if (p.id === 'DRS') {
+                    setThrottlePct(
+                      Math.max(throttlePct, DRS_TRIGGERS.minThrottlePct),
+                    )
+                    setBrakePct(0)
+                    if (speedKmh < DRS_TRIGGERS.minSpeedKmh) {
+                      setSpeedKmh(DRS_TRIGGERS.wingRampEndKmh)
+                    }
+                  }
+                  if (p.id === 'AEROBRAKE') {
+                    setBrakePct(
+                      Math.max(brakePct, AEROBRAKE_TRIGGERS.minBrakePct),
+                    )
+                    if (speedKmh < AEROBRAKE_TRIGGERS.minSpeedKmh) {
+                      setSpeedKmh(160)
+                    }
+                  }
+                  if (p.id === 'MAXP' || p.id === 'STANDARD') {
+                    setBrakePct(0)
+                  }
+                }}
+                className={cn(
+                  'font-ui border px-3 py-3 text-left text-[11px] tracking-[0.14em] uppercase transition-colors',
+                  requestedMode === p.id
+                    ? 'border-aero-amr bg-aero-amr text-aero-ivory'
+                    : 'border-aero-ivory/10 text-aero-mist/60 hover:border-aero-ivory/25 hover:text-aero-ivory',
+                )}
+              >
+                <span className="block">{p.label}</span>
+                <span
+                  className={cn(
+                    'mt-1.5 block text-[9px] leading-snug normal-case tracking-[0.08em]',
+                    requestedMode === p.id
+                      ? 'text-aero-ivory/75'
+                      : 'text-aero-mist/40',
+                  )}
+                >
+                  {p.hint}
+                </span>
+              </button>
+            ))}
+          </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-        {/* Controls */}
-        <div className="space-y-5">
           <Slider
             testId="sim-speed"
             label="Viteză"
@@ -195,16 +208,6 @@ export function ActiveAeroSimulator() {
               onChange={setBrakePct}
             />
           ) : null}
-          <Slider
-            testId="sim-ay"
-            label="|ay|"
-            value={ayG}
-            min={0}
-            max={1.5}
-            step={0.05}
-            unit=" g"
-            onChange={setAyG}
-          />
           {showMaxpAoa ? (
             <Slider
               testId="sim-aoa"
@@ -218,7 +221,7 @@ export function ActiveAeroSimulator() {
             />
           ) : null}
 
-          <dl className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-aero-ivory/8 pt-5 sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-aero-ivory/8 pt-5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
             <Metric testId="sim-metric-mode" label="Mode efectiv" value={mode} />
             <Metric
               testId="sim-metric-aoa"
@@ -272,6 +275,15 @@ export function ActiveAeroSimulator() {
             </p>
           )}
 
+          <SimulatorChart
+            schedule={schedule}
+            speedKmh={speedKmh}
+            aoaDeg={aoaDegEffective}
+            dragIndex={edu.dragIndex}
+            frontDfIndex={edu.frontDfIndex}
+            rearDfIndex={edu.rearDfIndex}
+          />
+
           <p className="font-ui text-[10px] leading-relaxed tracking-[0.35px] text-aero-mist/50">
             {edu.disclaimer}
             {aerobrakeForced ? ' · AEROBRAKE forțat de frână' : ''}
@@ -281,21 +293,14 @@ export function ActiveAeroSimulator() {
           </p>
         </div>
 
-        {/* Visual + chart */}
-        <div className="space-y-6">
+        {/* 3D stage — exclusive right column */}
+        <div className="min-w-0 lg:sticky lg:top-24">
           <Valhalla3D
+            className="w-full"
             aoaDeg={aoaDegEffective}
             splitter={splitter}
             mode={mode}
             speedKmh={speedKmh}
-            dragIndex={edu.dragIndex}
-            frontDfIndex={edu.frontDfIndex}
-            rearDfIndex={edu.rearDfIndex}
-          />
-          <SimulatorChart
-            schedule={schedule}
-            speedKmh={speedKmh}
-            aoaDeg={aoaDegEffective}
             dragIndex={edu.dragIndex}
             frontDfIndex={edu.frontDfIndex}
             rearDfIndex={edu.rearDfIndex}

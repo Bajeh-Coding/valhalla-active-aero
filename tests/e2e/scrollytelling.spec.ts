@@ -299,6 +299,9 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await page.getByTestId('sim-mode-DRS').click()
     await expect(page.getByTestId('sim-metric-mode')).toHaveText(/DRS|STANDARD/)
     await expect(page.getByTestId('sim-throttle')).toBeVisible()
+    await expect(page.getByTestId('sim-speed')).toBeVisible()
+    // Cap5 layout: no lateral-acceleration (ay) slider; 3D stage exclusive right.
+    await expect(page.getByTestId('sim-ay')).toHaveCount(0)
 
     await page.getByTestId('sim-mode-AEROBRAKE').click()
     await expect(page.getByTestId('sim-metric-mode')).toHaveText(/AEROBRAKE/)
