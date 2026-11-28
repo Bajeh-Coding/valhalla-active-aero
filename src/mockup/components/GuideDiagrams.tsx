@@ -3,6 +3,8 @@
  * (Kamm, 14 DOF, state machine, mechatronic synergy, KPI). No invented numbers.
  */
 
+import { useRef } from 'react'
+import { useChartDrawIn } from '@/lib/useChartDrawIn'
 import { Dof14Diagram } from './Dof14Chassis'
 
 export { Dof14Diagram }
@@ -46,6 +48,9 @@ const MODE_ROWS = [
 
 /** Cap 02 — Cercul de frecare Kamm extins de FL (Slide 2). */
 export function KammCircleDiagram() {
+  const drawRef = useRef<HTMLElement>(null)
+  useChartDrawIn(drawRef)
+
   const W = 720
   const H = 400
   const cx = 210
@@ -55,6 +60,7 @@ export function KammCircleDiagram() {
 
   return (
     <figure
+      ref={drawRef}
       className="mt-12 max-w-[1000px] border-t border-aero-ivory/10 pt-8"
       data-testid="diagram-kamm"
     >
@@ -95,7 +101,7 @@ export function KammCircleDiagram() {
             </marker>
           </defs>
 
-          {/* Axes */}
+          {/* Axes — stroke draw-in */}
           <line
             x1={cx - 150}
             x2={cx + 150}
@@ -103,6 +109,7 @@ export function KammCircleDiagram() {
             y2={cy}
             stroke={ZERO}
             strokeWidth={1.25}
+            data-chart-line=""
           />
           <line
             x1={cx}
@@ -111,32 +118,58 @@ export function KammCircleDiagram() {
             y2={cy + 150}
             stroke={ZERO}
             strokeWidth={1.25}
+            data-chart-line=""
           />
-          <text x={cx + 158} y={cy + 4} fill={MIST} fontSize={12} fontFamily={FONT}>
+          <text
+            x={cx + 158}
+            y={cy + 4}
+            fill={MIST}
+            fontSize={12}
+            fontFamily={FONT}
+            data-chart-label=""
+          >
             Fx
           </text>
-          <text x={cx + 8} y={cy - 158} fill={MIST} fontSize={12} fontFamily={FONT}>
+          <text
+            x={cx + 8}
+            y={cy - 158}
+            fill={MIST}
+            fontSize={12}
+            fontFamily={FONT}
+            data-chart-label=""
+          >
             Fy
           </text>
 
-          {/* Outer circle — μ·(Fz + FL) */}
+          {/* Outer circle — fill fades, stroke draws (μ·(Fz + FL)) */}
           <circle
             cx={cx}
             cy={cy}
             r={rActiv}
             fill="rgb(10 122 98 / 0.14)"
+            stroke="none"
+            data-chart-area=""
+          />
+          <circle
+            cx={cx}
+            cy={cy}
+            r={rActiv}
+            fill="none"
             stroke={AMR}
             strokeWidth={2.5}
+            data-chart-line=""
           />
-          {/* Inner circle — μ·Fz pasiv */}
+          {/* Inner disc punches hole in outer fill; dashed stroke draws in */}
+          <circle cx={cx} cy={cy} r={rPasiv} fill={VOID} stroke="none" />
           <circle
             cx={cx}
             cy={cy}
             r={rPasiv}
-            fill={VOID}
+            fill="none"
             stroke="rgb(139 146 154 / 0.9)"
             strokeWidth={1.75}
             strokeDasharray="5 4"
+            data-chart-line=""
           />
 
           {/* Passive radius marker (left-up) — stop at rim, label outside */}
@@ -148,6 +181,7 @@ export function KammCircleDiagram() {
             stroke="rgb(139 146 154 / 0.55)"
             strokeWidth={1}
             strokeDasharray="3 3"
+            data-chart-line=""
           />
           <text
             x={cx - rActiv - 8}
@@ -156,6 +190,7 @@ export function KammCircleDiagram() {
             fill={MIST}
             fontSize={11}
             fontFamily={FONT}
+            data-chart-label=""
           >
             Fy,max = μ · Fz
           </text>
@@ -169,6 +204,7 @@ export function KammCircleDiagram() {
             stroke={AMR}
             strokeWidth={1.5}
             markerEnd="url(#kamm-arrow-amr)"
+            data-chart-line=""
           />
           <text
             x={cx + rActiv * 0.78 + 12}
@@ -176,6 +212,7 @@ export function KammCircleDiagram() {
             fill={AMR}
             fontSize={11}
             fontFamily={FONT}
+            data-chart-label=""
           >
             μ · (Fz + FL)
           </text>
@@ -189,6 +226,7 @@ export function KammCircleDiagram() {
             stroke={LIME}
             strokeWidth={1.75}
             markerEnd="url(#kamm-arrow)"
+            data-chart-line=""
           />
           <text
             x={cx + 108}
@@ -196,6 +234,7 @@ export function KammCircleDiagram() {
             fill={LIME}
             fontSize={11}
             fontFamily={FONT}
+            data-chart-label=""
           >
             √(Fx² + Fy²)
           </text>
@@ -207,6 +246,7 @@ export function KammCircleDiagram() {
             fill={MIST}
             fontSize={11}
             fontFamily={FONT}
+            data-chart-label=""
           >
             μ·Fz (pasiv)
           </text>
@@ -216,12 +256,13 @@ export function KammCircleDiagram() {
             fill={AMR}
             fontSize={11}
             fontFamily={FONT}
+            data-chart-label=""
           >
             μ·(Fz + FL) cu downforce
           </text>
 
           {/* HUD equations — Slide 2 */}
-          <g transform="translate(430, 88)">
+          <g transform="translate(430, 88)" data-chart-label="">
             <text x={0} y={0} fill={IVORY} fontSize={14} fontFamily={FONT}>
               Fy,max = μ · Fz
             </text>
