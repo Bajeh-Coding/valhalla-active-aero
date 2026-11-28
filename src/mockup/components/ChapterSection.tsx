@@ -307,11 +307,15 @@ export function ChapterSection({
       id={`chapter-${chapter.id}`}
       data-chapter-id={chapter.id}
       data-testid={`chapter-${chapter.id}`}
-      className="chapter-section relative scroll-mt-16 border-t border-aero-ivory/6"
+      className={
+        titleOnly
+          ? 'chapter-section chapter-section--title-screen relative scroll-mt-16 border-t border-aero-ivory/6'
+          : 'chapter-section relative scroll-mt-16 border-t border-aero-ivory/6'
+      }
     >
       <ChapterMedia chapter={chapter} priority={priorityMedia} />
 
-      {/* Cap 1 title-only: tighter top padding so full headline sits in first viewport. */}
+      {/* Cap 1 title-only: tight top padding keeps lime number + headline high in the viewport. */}
       <div
         className={
           titleOnly

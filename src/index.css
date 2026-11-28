@@ -220,6 +220,17 @@ input[type="range"].aero-range::-moz-range-thumb {
   display: none;
 }
 
+/*
+  Cap 1 title screen — exactly one user viewport tall so Cap 2 starts
+  only after scrolling past Cap 1. svh fallback, then dvh (dynamic
+  mobile chrome). Fixed number nav overlays; scroll-mt-16 handles jumps.
+*/
+.chapter-section--title-screen {
+  min-height: 100svh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .luxury-pulse {
     animation: none;
