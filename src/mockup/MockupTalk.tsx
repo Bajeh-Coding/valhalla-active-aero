@@ -96,10 +96,6 @@ export function MockupTalk() {
     section.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
 
-  const onExplore = useCallback(() => {
-    onSelect(MOCK_CHAPTERS[0]!.id)
-  }, [onSelect])
-
   return (
     <div
       ref={rootRef}
@@ -113,7 +109,7 @@ export function MockupTalk() {
         onSelect={onSelect}
       />
 
-      <Hero onExplore={onExplore} />
+      <Hero />
 
       <main>
         {MOCK_CHAPTERS.map((chapter) => (

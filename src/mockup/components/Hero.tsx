@@ -1,15 +1,11 @@
 import { HERO_IMAGE } from '../data/chapters'
 
-interface HeroProps {
-  onExplore: () => void
-}
-
 /**
- * First viewport: thematic brand title + one line + optional CTAs.
+ * First viewport: thematic brand title + one supporting line.
  * Valhalla is the full-bleed visual plane — never the page title.
  * Type: AstonMartinFlare (display) / AstonMartinSans (UI) — same as AM Valhalla page.
  */
-export function Hero({ onExplore }: HeroProps) {
+export function Hero() {
   return (
     <header
       id="hero"
@@ -42,23 +38,6 @@ export function Hero({ onExplore }: HeroProps) {
           De la modelul 14 DOF la controlul în timp real — un fir narativ despre
           forța aerului ca limbaj de performanță.
         </p>
-
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            onClick={onExplore}
-            className="font-ui rounded-[2px] bg-aero-amr px-7 py-3.5 text-base tracking-[0.55px] text-aero-ivory transition-colors hover:bg-aero-amr-deep"
-          >
-            Explorează
-          </button>
-          <button
-            type="button"
-            onClick={onExplore}
-            className="font-ui rounded-[2px] border border-aero-ivory/40 bg-white/10 px-7 py-3.5 text-base tracking-[0.55px] text-aero-ivory backdrop-blur-sm transition-colors hover:bg-white/20"
-          >
-            Cuprins
-          </button>
-        </div>
       </div>
 
       <div
