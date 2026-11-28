@@ -205,17 +205,12 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await valhalla.scrollIntoViewIfNeeded()
     await expect(valhalla).toBeVisible()
     await expect(valhalla).toContainText(/1,079 PS|1079 PS/)
-    await expect(
-      page.getByTestId('chapter-valhalla-serie-figure'),
-    ).toContainText(/Figura 7\.1/i)
-    await expect(
-      page.getByTestId('chapter-valhalla-serie-figure').locator('svg'),
-    ).toBeVisible()
-    await expect(
-      page.getByTestId('chapter-valhalla-serie-figure'),
-    ).toContainText(/600 kg @ 240/)
 
+    // Cap07: aero surfaces rail first, then downforce chart below (not inside rail).
+    const aeroRail = page.getByTestId('chapter-valhalla-serie-aero-rail')
     const aeroPanel = page.getByTestId('chapter-valhalla-serie-surfaces')
+    const downforceFigure = page.getByTestId('chapter-valhalla-serie-figure')
+    await expect(aeroRail).toBeVisible()
     await expect(aeroPanel).toBeVisible()
     await expect(aeroPanel).toContainText(/Aerodynamic Directives/i)
     await expect(aeroPanel).toContainText(/Active Equilibrium/)
@@ -225,6 +220,28 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await expect(page.getByTestId('surface-front-wing')).toBeVisible()
     await expect(page.getByTestId('surface-rear-wing')).toBeVisible()
     await expect(page.getByTestId('surface-door-ducts')).toBeVisible()
+    await expect(
+      aeroRail.locator('[data-testid="chapter-valhalla-serie-figure"]'),
+    ).toHaveCount(0)
+
+    await expect(downforceFigure).toContainText(/Figura 7\.1/i)
+    await expect(downforceFigure.locator('svg')).toBeVisible()
+    await expect(downforceFigure).toContainText(/600 kg @ 240/)
+
+    // DOM order: figure follows the aero rail (chart after surfaces, not nested).
+    const figureFollowsRail = await page.evaluate(() => {
+      const rail = document.querySelector(
+        '[data-testid="chapter-valhalla-serie-aero-rail"]',
+      )
+      const fig = document.querySelector(
+        '[data-testid="chapter-valhalla-serie-figure"]',
+      )
+      if (!rail || !fig) return false
+      return Boolean(
+        rail.compareDocumentPosition(fig) & Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+    })
+    expect(figureFollowsRail).toBe(true)
 
     const pirom = page.getByTestId('chapter-pi-rom')
     await pirom.scrollIntoViewIfNeeded()
