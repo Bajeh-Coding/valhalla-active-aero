@@ -447,11 +447,11 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  test('scroll reveals next chapter with luxury enter (motion on)', async ({
+  test('scroll reveals next chapter with spectacular enter (motion on)', async ({
     page,
   }) => {
     const errors = await attachErrorTrap(page)
-    // Motion path (not reduced): clip/scale/fade via .chapter-reveal.
+    // Motion path (not reduced): strong opacity/blur/Y + clip wipe + stagger.
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/', { waitUntil: 'networkidle' })
     await dismissBootSplash(page)
@@ -461,12 +461,63 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await page.waitForTimeout(700)
 
     const kamm = page.getByTestId('chapter-kamm')
-    await kamm.scrollIntoViewIfNeeded()
-    await page.waitForTimeout(900)
+    // Cap 2 title block starts unrevealed while Cap 1 fills the viewport.
+    const titleReveal = kamm.locator('.chapter-reveal.chapter-reveal-stagger')
+    await expect(titleReveal).toHaveCount(1)
+    const pre = await titleReveal.evaluate((el) => {
+      const s = getComputedStyle(el)
+      return {
+        revealed: el.classList.contains('is-revealed'),
+        opacity: Number.parseFloat(s.opacity),
+        filter: s.filter,
+      }
+    })
+    expect(pre.revealed).toBe(false)
+    expect(pre.opacity).toBeLessThan(0.15)
+    expect(pre.filter).toMatch(/blur/i)
 
-    const titleReveal = kamm.locator('.chapter-reveal').first()
+    await kamm.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(1300)
+
     await expect(titleReveal).toHaveClass(/is-revealed/)
     await expect(titleReveal).toBeVisible()
+    const post = await titleReveal.evaluate((el) => {
+      const s = getComputedStyle(el)
+      return {
+        opacity: Number.parseFloat(s.opacity),
+        filter: s.filter,
+        items: el.querySelectorAll('.chapter-reveal-item').length,
+      }
+    })
+    expect(post.opacity).toBeGreaterThan(0.9)
+    expect(post.filter === 'none' || !/blur\(\s*[1-9]/i.test(post.filter)).toBe(
+      true,
+    )
+    expect(post.items).toBeGreaterThanOrEqual(2)
+
+    // Media band also enters via chapter-media-reveal.
+    const media = kamm.locator('.chapter-reveal.chapter-media-reveal')
+    await expect(media).toHaveClass(/is-revealed/)
+
+    expect(errors, errors.join('\n')).toEqual([])
+  })
+
+  test('reduced-motion chapter enter is instant (no blur/clip wait)', async ({
+    page,
+  }) => {
+    const errors = await attachErrorTrap(page)
+    await gotoApp(page)
+
+    const kamm = page.getByTestId('chapter-kamm')
+    await kamm.scrollIntoViewIfNeeded()
+    const titleReveal = kamm.locator('.chapter-reveal.chapter-reveal-stagger')
+    await expect(titleReveal).toHaveClass(/is-revealed/)
+    const style = await titleReveal.evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { opacity: s.opacity, filter: s.filter, transition: s.transition }
+    })
+    expect(style.opacity).toBe('1')
+    expect(style.filter === 'none' || style.filter === '').toBe(true)
 
     expect(errors, errors.join('\n')).toEqual([])
   })
