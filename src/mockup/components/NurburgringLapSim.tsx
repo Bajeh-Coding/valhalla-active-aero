@@ -111,7 +111,7 @@ function CarDot({
   label: string
   testId: string
 }) {
-  const [pt, setPt] = useState({ x: 175, y: 555, angle: 0 })
+  const [pt, setPt] = useState({ x: 314.18, y: 567.08, angle: 0 })
 
   useLayoutEffect(() => {
     const el = pathRef.current
@@ -230,7 +230,7 @@ export function NurburgringLapSim() {
       aria-label="Simulare tur Nürburgring — VI-Driver vs Pilot Uman DIL"
     >
       <p className="font-ui text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
-        Simulare tur · Nordschleife
+        Simulare tur · Nürburgring Nordschleife
       </p>
       <h3 className="font-display mt-3 text-[clamp(1.15rem,2vw,1.45rem)] leading-[1.2] font-normal tracking-normal text-aero-ivory">
         VI-Driver vs Pilot Uman DIL
@@ -332,10 +332,12 @@ export function NurburgringLapSim() {
           viewBox="0 0 840 620"
           className="relative z-[1] h-auto w-full"
           role="img"
-          aria-label="Traseu Nordschleife — vedere de sus"
+          aria-label="Nürburgring Nordschleife — vedere de sus"
           data-testid="nurb-track-svg"
         >
-          <title>Nürburgring Nordschleife — simulare duală</title>
+          <title>
+            Nürburgring Nordschleife — traseu după harta Wikipedia (Pitlane02)
+          </title>
 
           {/* Soft track glow */}
           <path
@@ -362,8 +364,8 @@ export function NurburgringLapSim() {
             data-testid="nurb-track-path"
           />
 
-          {/* Start / Finish mark */}
-          <g transform="translate(175 555)" data-testid="nurb-start-finish">
+          {/* Start / Finish mark — Pitlane02 path S/F */}
+          <g transform="translate(314.18 567.08)" data-testid="nurb-start-finish">
             <line
               x1={-10}
               y1={8}
@@ -374,7 +376,7 @@ export function NurburgringLapSim() {
             />
             <text
               x={14}
-              y={16}
+              y={18}
               fill="rgb(196 223 0 / 0.75)"
               fontSize={11}
               fontFamily="AstonMartinSans, sans-serif"
@@ -384,28 +386,19 @@ export function NurburgringLapSim() {
             </text>
           </g>
 
-          {/* Landmark ticks */}
+          {/* Landmark ticks — positions sampled on authentic Nordschleife path */}
           <text
-            x={620}
-            y={545}
+            x={100}
+            y={470}
             fill="rgb(47 158 106 / 0.9)"
-            fontSize={10}
-            fontFamily="AstonMartinSans, sans-serif"
-          >
-            Döttinger Höhe
-          </text>
-          <text
-            x={200}
-            y={115}
-            fill="rgb(47 158 106 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
             Flugplatz
           </text>
           <text
-            x={300}
-            y={48}
+            x={88}
+            y={290}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -413,13 +406,31 @@ export function NurburgringLapSim() {
             Aremberg
           </text>
           <text
+            x={560}
+            y={100}
+            fill="rgb(196 74 58 / 0.85)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Karussell
+          </text>
+          <text
             x={700}
-            y={300}
+            y={150}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
             Pflanzgarten
+          </text>
+          <text
+            x={520}
+            y={420}
+            fill="rgb(47 158 106 / 0.9)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Döttinger Höhe
           </text>
 
           <CarDot
