@@ -28,17 +28,20 @@ describe('nurburgringLap scenarios', () => {
 })
 
 describe('nurburgringLap zones & pacing', () => {
-  it('maps Döttinger Höhe and Aremberg kinds', () => {
-    expect(zoneAt(0.1).kind).toBe('drs')
-    expect(zoneAt(0.2).kind).toBe('brake')
-    expect(zoneAt(0.85).kind).toBe('drs')
-    expect(zoneAt(0.97).kind).toBe('brake')
+  it('maps remapped path sectors to brake / DRS kinds', () => {
+    // Progress samples aligned to NORDSCHLEIFE_PATH geometry (not even guesses).
+    expect(zoneAt(0.15).kind).toBe('drs') // Flugplatz / Schwedenkreuz
+    expect(zoneAt(0.33).kind).toBe('brake') // Aremberg
+    expect(zoneAt(0.46).kind).toBe('brake') // Adenauer Forst
+    expect(zoneAt(0.625).kind).toBe('drs') // Kesselchen (short on this SVG)
+    expect(zoneAt(0.89).kind).toBe('drs') // Döttinger Höhe
+    expect(zoneAt(0.97).kind).toBe('brake') // Tiergarten / Hohenrain
   })
 
   it('VI is faster than Pilot on DRS in Pasiv Original', () => {
     const s = getScenario('pasiv-original')
-    const vi = speedAt(0.85, s, 'vi')
-    const dil = speedAt(0.85, s, 'dil')
+    const vi = speedAt(0.89, s, 'vi')
+    const dil = speedAt(0.89, s, 'dil')
     expect(vi).toBeGreaterThan(dil)
   })
 

@@ -238,8 +238,9 @@ export function NurburgringLapSim() {
         VI-Driver vs Pilot Uman DIL
       </h3>
       <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
-        Două mașini pe același traseu. Zonele roșii marchează frânări-cheie; zonele verzi segmente de accelerație/DRS.
-        Alege un scenariu DIL și rulează turul.
+        Două mașini pe același traseu (centru SVG — nu o racing line optimizată pe apex). Zonele roșii
+        marchează frânări-cheie schematice; zonele verzi segmente lungi de accelerație/DRS pe silueta
+        Nordschleife. Alege un scenariu DIL și rulează turul.
       </p>
 
       {/* Scenario picker */}
@@ -401,10 +402,10 @@ export function NurburgringLapSim() {
             </text>
           </g>
 
-          {/* Landmark ticks — positions sampled on authentic Nordschleife path */}
+          {/* Landmark ticks — midpoints sampled on OUR traced path progress */}
           <text
-            x={205}
-            y={515}
+            x={188}
+            y={508}
             fill="rgb(47 158 106 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -412,8 +413,8 @@ export function NurburgringLapSim() {
             Flugplatz
           </text>
           <text
-            x={128}
-            y={292}
+            x={152}
+            y={318}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -421,8 +422,8 @@ export function NurburgringLapSim() {
             Aremberg
           </text>
           <text
-            x={552}
-            y={96}
+            x={568}
+            y={92}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -430,8 +431,8 @@ export function NurburgringLapSim() {
             Karussell
           </text>
           <text
-            x={664}
-            y={230}
+            x={628}
+            y={248}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -439,8 +440,8 @@ export function NurburgringLapSim() {
             Pflanzgarten
           </text>
           <text
-            x={500}
-            y={392}
+            x={448}
+            y={360}
             fill="rgb(47 158 106 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
