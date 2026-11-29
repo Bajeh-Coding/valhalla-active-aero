@@ -5,6 +5,7 @@ import { AeroSurfaces } from './AeroSurfaces'
 import { GuideChart } from './GuideCharts'
 import { GuideDiagram } from './GuideDiagrams'
 import { ChapterMedia } from './ChapterMedia'
+import { NurburgringLapSim } from './NurburgringLapSim'
 
 interface ChapterSectionProps {
   chapter: MockChapter
@@ -36,6 +37,8 @@ export function ChapterSection({
   const hasBullets = !titleOnly && Boolean(chapter.bullets?.length)
   /** Valhalla serie — content left / official aero surfaces panel right. */
   const hasSurfaces = !titleOnly && Boolean(chapter.surfaces?.length)
+  /** Cap 5 nurburgring — content left / dual-car lap sim right. */
+  const hasLapSim = !titleOnly && Boolean(chapter.lapSim)
   const titleWidth =
     displayNumber != null && displayNumber >= 1 && displayNumber <= 9
       ? 'max-w-[920px]'
@@ -401,6 +404,25 @@ export function ChapterSection({
                   surfaces={chapter.surfaces!}
                   chapterId={chapter.id}
                 />
+              </div>
+            </div>
+            {figureBlock}
+          </>
+        ) : hasLapSim ? (
+          <>
+            {/*
+              Cap 5: DIL prose left (sticky) + Nordschleife dual-car lap sim right.
+              Figura 6.1 chart stays below the rail.
+            */}
+            <div
+              className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14"
+              data-testid={`chapter-${chapter.id}-lap-rail`}
+            >
+              <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-24 lg:self-start">
+                {mainColumn}
+              </div>
+              <div className="min-w-0 lg:col-span-6">
+                <NurburgringLapSim />
               </div>
             </div>
             {figureBlock}
