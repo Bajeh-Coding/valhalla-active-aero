@@ -40,28 +40,26 @@ describe('nurburgringLap zones & pacing', () => {
     expect(kinds).toEqual(new Set(['drs', 'maxp', 'aerobrake']))
   })
 
-  it('maps Nordschleife FIA/24h sectors to DRS / MaxP / Aerobrake', () => {
-    expect(zoneAt(0.02).kind).toBe('aerobrake') // Hatzenbach entry
-    expect(zoneAt(0.07).kind).toBe('maxp') // Hatzenbach / Hocheichen
-    expect(zoneAt(0.12).kind).toBe('maxp') // Flugplatz
-    expect(zoneAt(0.22).kind).toBe('drs') // Schwedenkreuz flat
-    expect(zoneAt(0.35).kind).toBe('aerobrake') // Aremberg
-    expect(zoneAt(0.4).kind).toBe('drs') // Fuchsröhre
-    expect(zoneAt(0.46).kind).toBe('aerobrake') // Adenauer Forst
-    expect(zoneAt(0.52).kind).toBe('maxp') // Metzgesfeld
-    expect(zoneAt(0.57).kind).toBe('aerobrake') // Wehrseifen
-    expect(zoneAt(0.62).kind).toBe('aerobrake') // Bergwerk
-    expect(zoneAt(0.68).kind).toBe('aerobrake') // Karussell complex
-    expect(zoneAt(0.76).kind).toBe('aerobrake') // Brünnchen
-    expect(zoneAt(0.8).kind).toBe('drs') // Pflanzgarten / Bellof
-    expect(zoneAt(0.9).kind).toBe('drs') // Döttinger Höhe
-    expect(zoneAt(0.97).kind).toBe('aerobrake') // Tiergarten / Hohenrain
+  it('maps GP sectors to DRS / MaxP / Aerobrake', () => {
+    expect(zoneAt(0.05).kind).toBe('drs') // S/F straight
+    expect(zoneAt(0.16).kind).toBe('aerobrake') // T1 Yokohama entry
+    expect(zoneAt(0.24).kind).toBe('maxp') // Mercedes-Arena
+    expect(zoneAt(0.34).kind).toBe('drs') // run to Dunlop
+    expect(zoneAt(0.4).kind).toBe('aerobrake') // T7 Dunlop entry
+    expect(zoneAt(0.5).kind).toBe('maxp') // Dunlop hairpin
+    expect(zoneAt(0.58).kind).toBe('drs') // exit Dunlop
+    expect(zoneAt(0.65).kind).toBe('maxp') // Schumacher-S
+    expect(zoneAt(0.75).kind).toBe('maxp') // Bit-Kurve
+    expect(zoneAt(0.81).kind).toBe('drs') // ADVAN back straight
+    expect(zoneAt(0.86).kind).toBe('aerobrake') // Veedol entry
+    expect(zoneAt(0.92).kind).toBe('maxp') // Veedol / Coca-Cola
+    expect(zoneAt(0.97).kind).toBe('drs') // exit to S/F
   })
 
   it('VI is faster than Pilot on DRS in Pasiv Original', () => {
     const s = getScenario('pasiv-original')
-    const vi = speedAt(0.9, s, 'vi')
-    const dil = speedAt(0.9, s, 'dil')
+    const vi = speedAt(0.81, s, 'vi')
+    const dil = speedAt(0.81, s, 'dil')
     expect(vi).toBeGreaterThan(dil)
   })
 

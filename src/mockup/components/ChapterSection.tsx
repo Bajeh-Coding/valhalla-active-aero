@@ -411,7 +411,7 @@ export function ChapterSection({
         ) : hasLapSim ? (
           <>
             {/*
-              Cap 5: DIL prose left (sticky) + Nordschleife dual-car lap sim right.
+              Cap 5: DIL prose left (sticky) + GP dual-car lap sim right.
               Figura 6.1 chart stays below the rail.
             */}
             <div
