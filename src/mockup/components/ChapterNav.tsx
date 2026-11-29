@@ -9,8 +9,9 @@ interface ChapterNavProps {
 }
 
 /**
- * Sticky section nav — numbers only (1…N), scroll-spy active underline,
- * click smooth-scrolls. Dark luxury; mobile wraps / scrolls horizontally.
+ * Sticky section nav — numbers only (1…9 content chapters; title unnumbered
+ * and omitted). Scroll-spy active underline; click smooth-scrolls.
+ * Dark luxury; mobile wraps / scrolls horizontally.
  */
 export function ChapterNav({
   chapters,
@@ -18,6 +19,10 @@ export function ChapterNav({
   solid,
   onSelect,
 }: ChapterNavProps) {
+  const numbered = chapters.filter(
+    (ch): ch is MockChapter & { number: number } => ch.number != null,
+  )
+
   return (
     <nav
       className={cn(
@@ -38,7 +43,7 @@ export function ChapterNav({
           className="scrollbar-none flex max-w-[min(100%,52rem)] flex-wrap justify-end gap-x-0.5 gap-y-1 overflow-x-auto md:flex-nowrap md:gap-0 md:overflow-visible"
           role="list"
         >
-          {chapters.map((ch) => {
+          {numbered.map((ch) => {
             const active = activeId === ch.id
             return (
               <li key={ch.id} className="shrink-0">

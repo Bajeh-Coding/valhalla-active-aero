@@ -67,15 +67,20 @@ test.describe('Boot splash', () => {
       timeout: 3_000,
     })
     await expect(page.getByTestId('chapter-cadru')).toBeVisible()
-    await expect(page.getByTestId('nav-cadru')).toHaveAttribute(
+    // Title page is unnumbered — not in top nav; content nav starts at 1 (kamm).
+    await expect(page.getByTestId('nav-cadru')).toHaveCount(0)
+    await expect(page.getByTestId('nav-kamm')).toHaveText(/^\s*1\s*$/)
+    await expect(page.getByTestId('nav-kamm')).not.toHaveAttribute(
       'aria-current',
       'true',
     )
   })
 })
 
-test.describe('Mockup 10 capitole E2E (ghid)', () => {
-  test('boots Cap 01 after splash without console errors', async ({ page }) => {
+test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
+  test('boots title page after splash without console errors', async ({
+    page,
+  }) => {
     const errors = await attachErrorTrap(page)
     await gotoApp(page)
 
@@ -85,8 +90,10 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
       /Sisteme Integrate de Aerodinamică Activă/i,
     )
     await expect(page.getByTestId('chapter-nav')).toBeVisible()
-    await expect(page.getByTestId('nav-cadru')).toHaveText(/^\s*1\s*$/)
-    await expect(page.getByTestId('nav-cadru')).toHaveAttribute(
+    await expect(page.getByTestId('nav-cadru')).toHaveCount(0)
+    await expect(page.getByTestId('nav-kamm')).toHaveText(/^\s*1\s*$/)
+    await expect(page.getByTestId('nav-concluzii')).toHaveText(/^\s*9\s*$/)
+    await expect(page.getByTestId('nav-kamm')).not.toHaveAttribute(
       'aria-current',
       'true',
     )
@@ -102,7 +109,7 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  test('Cap 01 full title visible in first viewport without scroll', async ({
+  test('Title page full title visible in first viewport without scroll', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
@@ -121,7 +128,7 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     })
     expect(fullyVisible).toBe(true)
 
-    // Cap 1 fills one screen — Cap 2 must not peek into the first viewport.
+    // Title fills one screen — first content chapter must not peek into the first viewport.
     const cap2BelowFold = await page.evaluate(() => {
       const cap1 = document.querySelector('[data-testid="chapter-cadru"]')
       const cap2 = document.querySelector('[data-testid="chapter-kamm"]')
@@ -162,7 +169,7 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     expect(mobileCap2BelowFold).toBe(true)
   })
 
-  test('renders all 10 guide chapters with required visuals', async ({
+  test('renders title + 9 content chapters with required visuals', async ({
     page,
   }) => {
     const errors = await attachErrorTrap(page)
@@ -174,11 +181,11 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await expect(cadru).toContainText(
       /Sisteme Integrate de Aerodinamică Activă/i,
     )
-    // Cap 1 A3 cinema title — headline only (no lime 01, no body copy).
+    // Cinema title — headline only (no lime number, no body copy).
     await expect(page.getByTestId('chapter-cadru-bullets')).toHaveCount(0)
     await expect(page.getByTestId('chapter-cadru-scroll-hint')).toBeVisible()
     await expect(
-      page.getByTestId('chapter-cadru').getByText(/^01$/),
+      page.getByTestId('chapter-cadru').getByText(/^0?\d$/),
     ).toHaveCount(0)
     await expect(cadru).not.toContainText(/PI-ROM/i)
     await expect(cadru).not.toContainText(/Politecnico di Torino/i)
@@ -186,7 +193,8 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     const kamm = page.getByTestId('chapter-kamm')
     await kamm.scrollIntoViewIfNeeded()
     await expect(kamm).toBeVisible()
-    // Cap 2: no «Kamm» eyebrow under the title (diagram may still say Kamm).
+    // Content Cap 1: lime 01; no «Kamm» eyebrow under the title.
+    await expect(kamm.getByText(/^01$/)).toBeVisible()
     await expect(kamm.getByText('Kamm', { exact: true })).toHaveCount(0)
     const kammBullets = page.getByTestId('chapter-kamm-bullets')
     await expect(kammBullets.locator('li')).toHaveCount(4)
@@ -372,7 +380,7 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  test('Cap 05 Active Aero simulator responds to mode and speed', async ({
+  test('Content Cap 4 Active Aero simulator responds to mode and speed', async ({
     page,
   }) => {
     const errors = await attachErrorTrap(page)
@@ -383,8 +391,8 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     const chapter = page.getByTestId('chapter-state-machine')
     await expect(chapter).toBeVisible()
     await expect(chapter).toContainText(/State Machine|Logica Mecatronică/i)
-    // Top nav shows section numbers only (no titles).
-    await expect(page.getByTestId('nav-state-machine')).toHaveText(/^\s*5\s*$/)
+    // Top nav shows section numbers only (no titles); state-machine is 4.
+    await expect(page.getByTestId('nav-state-machine')).toHaveText(/^\s*4\s*$/)
 
     const slot = page.getByTestId('cap05-simulator-slot')
     await slot.scrollIntoViewIfNeeded()
@@ -527,7 +535,7 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  test('guide figures and Cap 05 modes visible after nav', async ({ page }) => {
+  test('guide figures and Cap 4 modes visible after nav', async ({ page }) => {
     const errors = await attachErrorTrap(page)
     await gotoApp(page)
 

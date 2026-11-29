@@ -1,7 +1,9 @@
 /**
  * Canonical presentation chapters — strict map from
- * Informatii_pentru_Prezentare (ghid) → 10 site chapters.
- * Active Aero Simulator (R3F) mounts inside Cap 05 after the mode table/diagram.
+ * Informatii_pentru_Prezentare (ghid).
+ * Display: unnumbered cinema title + content chapters 1–9.
+ * Active Aero Simulator (R3F) mounts inside content Cap 4 (state-machine)
+ * after the mode table/diagram.
  */
 
 import type { GuideDiagramId } from '../components/GuideDiagrams'
@@ -54,14 +56,19 @@ export interface MockChapterKpiRow {
 
 export interface MockChapter {
   id: string
-  number: number
+  /**
+   * Display number in nav + lime header (1–9).
+   * `null` = unnumbered cinema title page (not shown in top nav).
+   */
+  number: number | null
   label: string
+  /** Zero-padded display twin of `number`; empty for the title page. */
   kicker: string
   /** EN action title from guide. */
   actionTitle: string
   /** Principal RO title (slide text). */
   headline: string
-  /** Optional RO subtitle under the headline (Cap 01 guide Subtitlu). */
+  /** Optional RO subtitle under the headline (title-page guide Subtitlu). */
   subtitle?: string
   /** Synthetic bullet points from guide §1. */
   bullets: readonly string[]
@@ -74,7 +81,7 @@ export interface MockChapter {
     caption: string
     rows: readonly MockChapterSpecRow[]
   }
-  /** Cap 05 comparison — three modes as columns. */
+  /** State-machine comparison — three modes as columns. */
   modeColumns?: readonly MockChapterModeColumn[]
   /** Legacy mode blocks (unused after ghid rewrite; kept for type compat). */
   modes?: readonly MockChapterMode[]
@@ -86,21 +93,21 @@ export interface MockChapter {
   summary?: readonly string[]
   references?: readonly string[]
   simulator?: boolean
-  /** Cap 07 only — official Valhalla active aero surfaces (right rail). */
+  /** Valhalla serie only — official active aero surfaces (right rail). */
   surfaces?: readonly MockAeroSurface[]
 }
 
 export const MOCK_CHAPTERS: readonly MockChapter[] = [
   {
     id: 'cadru',
-    number: 1,
+    number: null,
     label: 'Cadru',
-    kicker: '01',
+    kicker: '',
     actionTitle:
       'Optimizing Hypercar Performance via Active Aerodynamics & Mechatronic Control',
     headline:
       'Sisteme Integrate de Aerodinamică Activă și Control Mecatronic pe Hypercar-ul Aston Martin Valhalla',
-    /** Cap 1 is cinema title-only (A3) — no number, no body copy. */
+    /** Cinema title page (A3) — unnumbered; not in top-nav 1–9. */
     bullets: [],
     image: {
       src: '/images/am-official/am-hero.jpg',
@@ -112,13 +119,13 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'kamm',
-    number: 2,
+    number: 1,
     label: 'Kamm',
-    kicker: '02',
+    kicker: '01',
     actionTitle:
       'Downforce Increases Tire Grip (Fy,max = μ * Fz) Without Adding Inertial Mass',
     headline: 'Cadrul Teoretic — Fizica Aerodinamicii și Limitele Pasive',
-    /** Cap 2: no label under title; exactly 4 Bajeh bullets (no leading • — UI dots; nested • only under item 2). */
+    /** First content chapter: no label under title; exactly 4 Bajeh bullets. */
     bullets: [
       'Limita Fizică Pasivă: Forța laterală la anvelopă este limitată strict de aderență: Fy,max = μ * Fz. Sistemele tradiționale nu pot depăși această limită când anvelopa se saturează.',
       'Ecuațiile Fundamentale ale Forțelor Aerodinamice:\n• Forța de Rezistență (Drag): FD = 0.5 * ρ * v² * A * CD  [N]\n• Forța de Apăsare (Downforce): FL = 0.5 * ρ * v² * A * |CL|  [N]',
@@ -136,9 +143,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'modelare-14dof',
-    number: 3,
+    number: 2,
     label: '14 DOF',
-    kicker: '03',
+    kicker: '02',
     actionTitle: '14 DOF Multibody Simulation Validates High-Speed Vehicle Stability',
     headline: 'Modelarea Dinamică Multicorp (14 DOF) & Platforma Virtuală',
     bullets: [
@@ -194,9 +201,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'pachet-aero',
-    number: 4,
+    number: 3,
     label: 'Pachet',
-    kicker: '04',
+    kicker: '03',
     actionTitle: 'Active Aero Package Resolves the High-Speed Understeer Paradox',
     headline: 'Pachetul Aerodinamic Activ — Splitter Binar & Eleron Continuous',
     bullets: [
@@ -220,9 +227,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'state-machine',
-    number: 5,
+    number: 4,
     label: 'Stări',
-    kicker: '05',
+    kicker: '04',
     actionTitle:
       'Three-State Mechatronic Controller Seamlessly Shifts Aero-Balance',
     headline: 'Logica Mecatronică de Control prin Stări (State Machine)',
@@ -287,9 +294,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'nurburgring',
-    number: 6,
+    number: 5,
     label: 'DIL',
-    kicker: '06',
+    kicker: '05',
     actionTitle: 'Active Aero Yields a Net -2.55s Lap Time Cut on Nürburgring GP',
     headline: 'Validarea pe Simulatorul Static DIL (Nürburgring GP)',
     bullets: [
@@ -315,9 +322,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'valhalla-serie',
-    number: 7,
+    number: 6,
     label: 'Valhalla',
-    kicker: '07',
+    kicker: '06',
     actionTitle:
       'Production Valhalla Delivers 1,079 PS and >600 kg Downforce at 240 km/h',
     headline: 'Transpunerea pe Modelul de Serie Aston Martin Valhalla (PHEV)',
@@ -433,9 +440,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'pi-rom',
-    number: 8,
+    number: 7,
     label: 'PI-ROM',
-    kicker: '08',
+    kicker: '07',
     actionTitle:
       'Physics-Informed Neural Model (PI-ROM) Enables <0.1 ms Closed-Loop Control',
     headline: 'Inteligența Artificială & Predicția în Timp Real (PI-ROM & NLP)',
@@ -464,9 +471,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'discutii',
-    number: 9,
+    number: 8,
     label: 'Discuții',
-    kicker: '09',
+    kicker: '08',
     actionTitle: 'Co-Design of Mechatronics & Aerodynamics Replaces Isolated Engineering',
     headline: 'Discuții & Implicații pentru Ingineria Auto Modernă',
     bullets: [
@@ -485,9 +492,9 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
 
   {
     id: 'concluzii',
-    number: 10,
+    number: 9,
     label: 'Concluzii',
-    kicker: '10',
+    kicker: '09',
     actionTitle: 'Active Aerodynamics Transforms Vehicle Dynamics & Track Confidence',
     headline: 'Concluzii Majore & Referințe Bibliografice',
     bullets: [

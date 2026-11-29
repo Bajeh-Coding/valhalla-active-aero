@@ -11,10 +11,11 @@ interface MockupTalkProps {
 }
 
 /**
- * Luxury scientific presentation — 10 guide chapters (simulator inside Cap 05).
- * Lands on Cap 01 after boot splash. Motions: spectacular opacity/blur/Y +
- * clip wipe + staggered title/body + media parallax on scroll; number nav;
- * reduced-motion = instant.
+ * Luxury scientific presentation — unnumbered cinema title + content 1–9
+ * (simulator inside content Cap 4 / state-machine). Lands on the title page
+ * after boot splash. Motions: spectacular opacity/blur/Y + clip wipe +
+ * staggered title/body + media parallax on scroll; number nav; reduced-motion
+ * = instant.
  */
 export function MockupTalk({ ready = false }: MockupTalkProps) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -52,7 +53,7 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
 
     sections.forEach((s) => observer.observe(s))
 
-    // Cap 01 is the first viewport — solidify nav after leaving its media band.
+    // Title page is the first viewport — solidify nav after leaving its media band.
     const onScroll = () => {
       setNavSolid(window.scrollY > window.innerHeight * 0.35)
     }
@@ -94,7 +95,7 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
     }
   }, [])
 
-  // After splash reveal, ensure Cap 01 body is visible (IO may miss while shell was opacity 0).
+  // After splash reveal, ensure title body is visible (IO may miss while shell was opacity 0).
   useEffect(() => {
     if (!ready) return
     const root = rootRef.current
@@ -150,7 +151,7 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
             Aerodinamică Activă
           </p>
           <p className="font-ui text-[10px] tracking-[0.2em] text-aero-mist/40 uppercase">
-            10 secțiuni · ghid prezentare · simulator în 05
+            titlu + 9 secțiuni · ghid prezentare · simulator în 04
           </p>
         </div>
       </footer>
