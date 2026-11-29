@@ -148,10 +148,11 @@ function HotspotRailPanel({
     >
       <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-aero-void sm:aspect-[5/3] lg:aspect-[16/10]">
         <img
+          key={hotspot.photo}
           src={hotspot.photo}
           alt={hotspot.photoAlt}
           className="h-full w-full object-cover object-center"
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-aero-ink/80 via-transparent to-transparent" />
@@ -230,22 +231,28 @@ export function Dof14Diagram() {
         </span>
       </figcaption>
 
-      {/* Cap 6 pattern: viewer left / dynamic info rail right (outside image box). */}
+      {/* Cap 6 pattern: viewer left / dynamic info rail right (outside image box).
+          items-start keeps the GLB frame height locked to aspect-ratio — never
+          stretch to match the taller rail (that would drift % hotspot coords). */}
       <div
-        className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14"
+        className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14"
         data-testid="dof14-rail"
       >
-        <div className="relative min-w-0 overflow-visible border border-aero-ivory/8 bg-gradient-to-b from-aero-ink to-aero-void lg:col-span-7">
-          <Cap03DofViewer />
+        <div className="min-w-0 lg:col-span-7">
+          <div className="relative overflow-visible border border-aero-ivory/8 bg-gradient-to-b from-aero-ink to-aero-void">
+            <Cap03DofViewer />
 
-          {HOTSPOTS.map((h) => (
-            <HotspotButton
-              key={h.id}
-              hotspot={h}
-              active={activeId === h.id}
-              onToggle={() => setActiveId((cur) => (cur === h.id ? null : h.id))}
-            />
-          ))}
+            {HOTSPOTS.map((h) => (
+              <HotspotButton
+                key={h.id}
+                hotspot={h}
+                active={activeId === h.id}
+                onToggle={() =>
+                  setActiveId((cur) => (cur === h.id ? null : h.id))
+                }
+              />
+            ))}
+          </div>
         </div>
 
         <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
