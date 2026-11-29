@@ -13,6 +13,7 @@ import {
   CAR_COLORS,
   LAP_SCENARIOS,
   NORDSCHLEIFE_PATH,
+  TRACK_ZONE_CALLOUTS,
   TRACK_ZONES,
   type LapScenarioId,
   buildTimeMap,
@@ -155,6 +156,7 @@ export function NurburgringLapSim() {
   const reduced = useReducedMotion()
 
   const [scenarioId, setScenarioId] = useState<LapScenarioId>('pasiv-original')
+  const [proMode, setProMode] = useState(false)
   const [runState, setRunState] = useState<RunState>('idle')
   const [simT, setSimT] = useState(0)
 
@@ -307,6 +309,19 @@ export function NurburgringLapSim() {
                 ? 'Tur finalizat'
                 : 'În așteptare'}
         </span>
+        <button
+          type="button"
+          data-testid="nurb-pro-mode-toggle"
+          aria-pressed={proMode}
+          onClick={() => setProMode((v) => !v)}
+          className={`font-ui border px-3 py-2 text-[10px] tracking-[0.55px] uppercase transition-colors ${
+            proMode
+              ? 'border-aero-amr bg-aero-amr/20 text-aero-ivory'
+              : 'border-aero-ivory/20 text-aero-mist/70 hover:border-aero-ivory/35 hover:text-aero-ivory'
+          }`}
+        >
+          {proMode ? 'Mod detaliat activ' : 'Mod detaliat / sectoare'}
+        </button>
       </div>
 
       {/* Track stage */}
@@ -433,6 +448,36 @@ export function NurburgringLapSim() {
             Döttinger Höhe
           </text>
 
+          {proMode && (
+            <g data-testid="nurb-pro-overlay">
+              {TRACK_ZONE_CALLOUTS.map((c) => (
+                <g key={c.zoneId} transform={`translate(${c.x} ${c.y})`}>
+                  <circle
+                    r={2.8}
+                    fill={c.kind === 'brake' ? '#d24e3f' : '#35ad74'}
+                    opacity={0.95}
+                  />
+                  <text
+                    x={c.anchor === 'end' ? -8 : 8}
+                    y={-5}
+                    fill={
+                      c.kind === 'brake'
+                        ? 'rgb(220 120 108 / 0.98)'
+                        : 'rgb(112 224 162 / 0.98)'
+                    }
+                    fontSize={9}
+                    textAnchor={c.anchor ?? 'start'}
+                    fontFamily="AstonMartinSans, sans-serif"
+                    letterSpacing={0.35}
+                    style={{ paintOrder: 'stroke', stroke: 'rgb(5 7 10 / 0.85)', strokeWidth: 2.4 }}
+                  >
+                    {c.shortLabel}
+                  </text>
+                </g>
+              ))}
+            </g>
+          )}
+
           <CarDot
             pathRef={pathRef}
             progress={viProgress}
@@ -473,6 +518,10 @@ export function NurburgringLapSim() {
         <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
           <span className="inline-block h-1.5 w-4 bg-[#2f9e6a]" />
           Zone accelerație / DRS
+        </span>
+        <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
+          <span className="inline-block h-2 w-2 rounded-full border border-aero-ivory/40" />
+          Mod detaliat: etichete sectoare
         </span>
       </div>
 
