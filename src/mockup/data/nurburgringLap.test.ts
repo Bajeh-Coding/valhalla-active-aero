@@ -28,13 +28,15 @@ describe('nurburgringLap scenarios', () => {
 })
 
 describe('nurburgringLap zones & pacing', () => {
-  it('maps Full Grip sectors to brake / DRS kinds', () => {
-    // Samples vs Full Grip 24h notes on the Cap 5 racing-line path.
-    expect(zoneAt(0.2).kind).toBe('drs') // Flugplatz / Schwedenkreuz push
+  it('maps Coach Dave Nordschleife sectors to brake / DRS kinds', () => {
+    expect(zoneAt(0.12).kind).toBe('neutral') // Flugplatz crest lift
+    expect(zoneAt(0.22).kind).toBe('drs') // Schwedenkreuz flat run
     expect(zoneAt(0.35).kind).toBe('brake') // Aremberg
-    expect(zoneAt(0.48).kind).toBe('brake') // Adenauer Forst
-    expect(zoneAt(0.58).kind).toBe('brake') // Wehrseifen
-    expect(zoneAt(0.78).kind).toBe('drs') // Pflanzgarten bravery / push
+    expect(zoneAt(0.4).kind).toBe('drs') // Fuchsröhre flat
+    expect(zoneAt(0.46).kind).toBe('brake') // Adenauer Forst
+    expect(zoneAt(0.57).kind).toBe('brake') // Wehrseifen
+    expect(zoneAt(0.76).kind).toBe('brake') // Brünnchen
+    expect(zoneAt(0.8).kind).toBe('drs') // Pflanzgarten / Bellof
     expect(zoneAt(0.9).kind).toBe('drs') // Döttinger Höhe
     expect(zoneAt(0.97).kind).toBe('brake') // Tiergarten / Hohenrain
   })

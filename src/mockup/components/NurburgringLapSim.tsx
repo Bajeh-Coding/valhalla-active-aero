@@ -120,9 +120,27 @@ function CarDot({
     const len = el.getTotalLength()
     const d = Math.min(1, Math.max(0, progress)) * len
     const p = el.getPointAtLength(d)
+    // Local samples for tangent + mild racing bias (cars only — path stroke stays clean).
+    const back = el.getPointAtLength(Math.max(0, d - 8))
     const p2 = el.getPointAtLength(Math.min(len, d + 3))
-    const angle = (Math.atan2(p2.y - p.y, p2.x - p.x) * 180) / Math.PI
-    setPt({ x: p.x, y: p.y, angle })
+    const fwd = el.getPointAtLength(Math.min(len, d + 8))
+    const tx = p2.x - p.x
+    const ty = p2.y - p.y
+    const tLen = Math.hypot(tx, ty) || 1
+    // Screen-left normal of travel
+    const nx = ty / tLen
+    const ny = -tx / tLen
+    const ax = p.x - back.x
+    const ay = p.y - back.y
+    const bx = fwd.x - p.x
+    const by = fwd.y - p.y
+    const la = Math.hypot(ax, ay) || 1
+    const lb = Math.hypot(bx, by) || 1
+    const cross = (ax * by - ay * bx) / (la * lb)
+    // Inside of turn = toward apex; clamp so we never invent wild offsets.
+    const bias = Math.max(-1, Math.min(1, cross * 2.2)) * 5.5
+    const angle = (Math.atan2(ty, tx) * 180) / Math.PI
+    setPt({ x: p.x + nx * bias, y: p.y + ny * bias, angle })
   }, [pathRef, progress])
 
   return (
@@ -238,9 +256,9 @@ export function NurburgringLapSim() {
         VI-Driver vs Pilot Uman DIL
       </h3>
       <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
-        Două mașini pe silueta Nordschleife (o singură linie continuă). Zonele roșii/verzi urmează
-        ghidul Full Grip 24h (frână vs push/DRS: Flugplatz, Aremberg, AF, Pflanzgarten, Döttinger…).
-        Alege un scenariu DIL și rulează turul.
+        Două mașini pe silueta Nordschleife (linie continuă; mașinile au un bias ușor de apex).
+        Zonele roșu/verde urmează Coach Dave Nordschleife (nu GP-Strecke): Schwedenkreuz push,
+        Aremberg/AF/Brünnchen brake, Döttinger flat. Alege un scenariu DIL și rulează turul.
       </p>
 
       {/* Scenario picker */}
@@ -406,7 +424,7 @@ export function NurburgringLapSim() {
           <text
             x={188}
             y={500}
-            fill="rgb(47 158 106 / 0.9)"
+            fill="rgb(160 170 180 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >

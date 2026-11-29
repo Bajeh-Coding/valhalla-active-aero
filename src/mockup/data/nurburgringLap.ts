@@ -2,8 +2,8 @@
  * Cap 5 — Nürburgring dual-car lap simulation anchors.
  * Lap times: guide Slide 6 / Figura 6.1 (exact).
  * Topology: clean traced Nordschleife silhouette (single continuous centerline).
- * Racing-line offset experiment was reverted — it produced path jumps/vertical artifacts.
- * Brake / DRS zones mapped to Full Grip sector notes (T20–T169 + Döttinger).
+ * Path geometry stays centerline (racing bias is car-only). Zones follow Coach Dave
+ * Nordschleife + Full Grip NS turns — not the GP-Strecke guide.
  */
 
 export type LapScenarioId = 'pasiv-original' | 'pasiv-nou' | 'activ-maxp'
@@ -84,17 +84,18 @@ export interface TrackZoneCallout {
 }
 
 /**
- * Progress zones on the Cap 5 racing-line path, clockwise from S/F.
+ * Progress zones on the Cap 5 continuous Nordschleife silhouette (S/F clockwise).
  *
- * Source: Full Grip Motorsport — Nürburgring 24h Track Guide
- * https://www.fullgripmotorsport.com/academy/trackguides/nurburgring_24h
+ * Primary source for brake/push intent:
+ * Coach Dave Academy — Nordschleife Track Guide (AC Evo)
+ * https://coachdaveacademy.com/tutorials/the-best-nordschleife-track-guide-for-assetto-corsa-evo/
  *
- * Mapped to Nordschleife turns T20–T169 (+ Döttinger Höhe / Tiergarten finish).
- * Cap 5 art is Nordschleife-focused (not the full 24h GP+Nordschleife loop);
- * GP Turn 1 / Veedol from that guide are out of scope for this SVG.
+ * Cross-checked with Full Grip 24h Nordschleife turns. Cap 5 is Nordschleife-only —
+ * the Coach Dave *Grand Prix Circuit* guide (GP-Strecke, 15 turns) does NOT map onto
+ * this SVG and must not be used for path geometry.
  *
- * Honest limits: schematic silhouette; climb Bergwerk→Karussell is compressed;
- * brake marks are sector bands, not exact 50m/100m boards.
+ * Honest limits: schematic centerline path (no GPS racing line); sector bands, not
+ * exact boards; climb Bergwerk→Karussell is compressed in the art.
  */
 export const TRACK_ZONES: readonly TrackZone[] = [
   {
@@ -102,7 +103,7 @@ export const TRACK_ZONES: readonly TrackZone[] = [
     kind: 'brake',
     start: 0.0,
     end: 0.04,
-    label: 'Hatzenbach entry (FG T20)',
+    label: 'Schmitz / Hatzenbach entry',
     intensity: 1.05,
   },
   {
@@ -113,121 +114,145 @@ export const TRACK_ZONES: readonly TrackZone[] = [
     label: 'Hatzenbach / Hocheichen',
   },
   {
-    id: 'flugplatz-schwedenkreuz',
-    kind: 'drs',
+    id: 'flugplatz-lift',
+    kind: 'neutral',
     start: 0.1,
+    end: 0.14,
+    label: 'Flugplatz crest (Coach Dave: lift first)',
+  },
+  {
+    id: 'schwedenkreuz-run',
+    kind: 'drs',
+    start: 0.14,
     end: 0.33,
-    label: 'Flugplatz / Schwedenkreuz (FG T40–T50)',
+    label: 'Kottenborn / Schwedenkreuz flat run',
     intensity: 1.2,
   },
   {
     id: 'aremberg',
     kind: 'brake',
     start: 0.33,
-    end: 0.38,
-    label: 'Aremberg (FG T60)',
+    end: 0.37,
+    label: 'Aremberg (brake at surface change)',
     intensity: 1.25,
   },
   {
     id: 'fuchsroehre',
-    kind: 'neutral',
-    start: 0.38,
-    end: 0.44,
-    label: 'Fuchsröhre (FG T70)',
+    kind: 'drs',
+    start: 0.37,
+    end: 0.43,
+    label: 'Fuchsröhre / Foxhole (flat)',
+    intensity: 1.1,
   },
   {
     id: 'adenauer-forst',
     kind: 'brake',
-    start: 0.44,
-    end: 0.52,
-    label: 'Adenauer Forst (FG T80)',
+    start: 0.43,
+    end: 0.5,
+    label: 'Adenauer Forst (brake uphill)',
     intensity: 1.25,
   },
   {
     id: 'metzgesfeld-kallenhard',
     kind: 'neutral',
-    start: 0.52,
-    end: 0.56,
-    label: 'Metzgesfeld / Kallenhard (FG T90–T100)',
+    start: 0.5,
+    end: 0.55,
+    label: 'Metzgesfeld / Miss-Hit-Miss',
   },
   {
     id: 'wehrseifen',
     kind: 'brake',
-    start: 0.56,
-    end: 0.6,
-    label: 'Wehrseifen (FG T110)',
+    start: 0.55,
+    end: 0.59,
+    label: 'Wehrseifen (very slow)',
     intensity: 1.2,
   },
   {
     id: 'breidscheid',
     kind: 'neutral',
-    start: 0.6,
-    end: 0.615,
-    label: 'Breidscheid (FG T120)',
+    start: 0.59,
+    end: 0.61,
+    label: 'Breidscheid / Ex-Mühle',
   },
   {
     id: 'bergwerk',
     kind: 'brake',
-    start: 0.615,
+    start: 0.61,
     end: 0.64,
-    label: 'Bergwerk (FG T130)',
+    label: 'Bergwerk (heavy brake)',
     intensity: 1.3,
   },
   {
     id: 'kesselchen-climb',
     kind: 'drs',
     start: 0.64,
-    end: 0.66,
-    label: 'Kesselchen climb → Karussell',
+    end: 0.655,
+    label: 'Climb toward Klostertal',
     intensity: 1.05,
   },
   {
     id: 'karussell-hohe-acht',
     kind: 'brake',
-    start: 0.66,
-    end: 0.74,
-    label: 'Karussell / Hohe Acht (FG T140–T150)',
+    start: 0.655,
+    end: 0.72,
+    label: 'Steilstrecke / Karussell / Hohe Acht',
     intensity: 1.25,
   },
   {
-    id: 'pflanzgarten',
+    id: 'run-to-brunnchen',
     kind: 'drs',
-    start: 0.74,
-    end: 0.82,
-    label: 'Pflanzgarten (FG T160 — bravery / push)',
+    start: 0.72,
+    end: 0.745,
+    label: 'Downhill run to Brünnchen',
+    intensity: 1.05,
+  },
+  {
+    id: 'brunnchen',
+    kind: 'brake',
+    start: 0.745,
+    end: 0.78,
+    label: 'Brünnchen',
     intensity: 1.15,
   },
   {
-    id: 'schwalben-galgenkopf',
+    id: 'pflanzgarten-bellof',
+    kind: 'drs',
+    start: 0.78,
+    end: 0.825,
+    label: 'Pflanzgarten / Bellof-S (after lift)',
+    intensity: 1.1,
+  },
+  {
+    id: 'schwalben-kleines',
     kind: 'brake',
-    start: 0.82,
-    end: 0.875,
-    label: 'Schwalbenschwanz / Galgenkopf (FG T165–T169)',
+    start: 0.825,
+    end: 0.87,
+    label: 'Schwalbenschwanz / Kleines Karussell',
     intensity: 1.15,
   },
   {
     id: 'doettinger',
     kind: 'drs',
-    start: 0.875,
-    end: 0.94,
-    label: 'Döttinger Höhe (FG overtaking straight)',
+    start: 0.87,
+    end: 0.935,
+    label: 'Galgenkopf exit / Döttinger Höhe',
     intensity: 1.4,
   },
   {
     id: 'tiergarten-hohenrain',
     kind: 'brake',
-    start: 0.94,
+    start: 0.935,
     end: 1.0,
     label: 'Tiergarten / Hohenrain',
     intensity: 1.25,
   },
 ] as const
 
-/** Pro mode labels — midpoints on the racing-line path. */
+/** Pro mode labels — midpoints on the continuous silhouette. */
 export const TRACK_ZONE_CALLOUTS: readonly TrackZoneCallout[] = [
   {
-    zoneId: 'flugplatz-schwedenkreuz',
-    shortLabel: 'Flugplatz push',
+    zoneId: 'schwedenkreuz-run',
+    shortLabel: 'Schwedenkreuz push',
     x: 210,
     y: 455,
     kind: 'drs',
@@ -266,15 +291,23 @@ export const TRACK_ZONE_CALLOUTS: readonly TrackZoneCallout[] = [
   {
     zoneId: 'karussell-hohe-acht',
     shortLabel: 'Karussell brake',
-    x: 592,
-    y: 104,
+    x: 560,
+    y: 100,
     kind: 'brake',
   },
   {
-    zoneId: 'pflanzgarten',
+    zoneId: 'brunnchen',
+    shortLabel: 'Brunnchen brake',
+    x: 680,
+    y: 180,
+    kind: 'brake',
+    anchor: 'end',
+  },
+  {
+    zoneId: 'pflanzgarten-bellof',
     shortLabel: 'Pflanzgarten push',
-    x: 640,
-    y: 214,
+    x: 620,
+    y: 230,
     kind: 'drs',
     anchor: 'start',
   },
