@@ -111,7 +111,7 @@ function CarDot({
   label: string
   testId: string
 }) {
-  const [pt, setPt] = useState({ x: 325.18, y: 571.36, angle: 0 })
+  const [pt, setPt] = useState({ x: 347.0, y: 448.5, angle: 0 })
 
   useLayoutEffect(() => {
     const el = pathRef.current
@@ -365,7 +365,7 @@ export function NurburgringLapSim() {
           />
 
           {/* Start / Finish mark — Pitlane02 path S/F */}
-          <g transform="translate(325.18 571.36)" data-testid="nurb-start-finish">
+          <g transform="translate(347 448.5)" data-testid="nurb-start-finish">
             <line
               x1={-10}
               y1={8}
@@ -388,8 +388,8 @@ export function NurburgringLapSim() {
 
           {/* Landmark ticks — positions sampled on authentic Nordschleife path */}
           <text
-            x={140}
-            y={510}
+            x={205}
+            y={515}
             fill="rgb(47 158 106 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -397,8 +397,8 @@ export function NurburgringLapSim() {
             Flugplatz
           </text>
           <text
-            x={98}
-            y={348}
+            x={128}
+            y={292}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -406,8 +406,8 @@ export function NurburgringLapSim() {
             Aremberg
           </text>
           <text
-            x={548}
-            y={146}
+            x={552}
+            y={96}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -415,8 +415,8 @@ export function NurburgringLapSim() {
             Karussell
           </text>
           <text
-            x={706}
-            y={198}
+            x={664}
+            y={230}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -424,8 +424,8 @@ export function NurburgringLapSim() {
             Pflanzgarten
           </text>
           <text
-            x={568}
-            y={396}
+            x={500}
+            y={392}
             fill="rgb(47 158 106 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
