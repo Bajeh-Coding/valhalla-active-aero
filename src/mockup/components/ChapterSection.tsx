@@ -16,11 +16,13 @@ export function ChapterSection({
   chapter,
   priorityMedia = false,
 }: ChapterSectionProps) {
-  const n = String(chapter.number).padStart(2, '0')
-  /** Cap 1 A3: cinema title page — no lime number, no body copy. */
-  const titleOnly = chapter.number === 1
-  /** Cap 2: no «Kamm» (or other) label under the title. */
-  const hideLabel = titleOnly || chapter.number === 2
+  /** Unnumbered cinema title page — no lime number, no body copy. */
+  const titleOnly = chapter.number == null
+  const displayNumber = chapter.number
+  const n =
+    displayNumber == null ? '' : String(displayNumber).padStart(2, '0')
+  /** First content chapter (01): no «Kamm» (or other) label under the title. */
+  const hideLabel = titleOnly || displayNumber === 1
   const hasDof = !titleOnly && Boolean(chapter.dofBreakdown?.length)
   const hasSpecs = !titleOnly && Boolean(chapter.specs?.rows.length)
   const hasModeColumns = !titleOnly && Boolean(chapter.modeColumns?.length)
@@ -32,10 +34,10 @@ export function ChapterSection({
   const hasSimulator = !titleOnly && Boolean(chapter.simulator)
   const hasSummary = !titleOnly && Boolean(chapter.summary?.length)
   const hasBullets = !titleOnly && Boolean(chapter.bullets?.length)
-  /** Cap 07 only — content left / official aero surfaces panel right. */
+  /** Valhalla serie — content left / official aero surfaces panel right. */
   const hasSurfaces = !titleOnly && Boolean(chapter.surfaces?.length)
   const titleWidth =
-    chapter.number >= 1 && chapter.number <= 10
+    displayNumber != null && displayNumber >= 1 && displayNumber <= 9
       ? 'max-w-[920px]'
       : 'max-w-[640px]'
 
