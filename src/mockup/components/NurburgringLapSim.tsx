@@ -70,8 +70,8 @@ function ZoneStrokes({
         kind: z.kind,
         dash: `${span} ${gap}`,
         offset: -z.start * len,
-        color: z.kind === 'brake' ? '#c44a3a' : '#2f9e6a',
-        width: z.kind === 'drs' && z.id === 'doettinger' ? 7 : 5.5,
+        color: z.kind === 'brake' ? '#d24e3f' : '#35ad74',
+        width: 4.8 + 2.2 * (z.intensity ?? 1),
       }
     })
     setSegs(next)
@@ -236,8 +236,8 @@ export function NurburgringLapSim() {
         VI-Driver vs Pilot Uman DIL
       </h3>
       <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
-        Două mașini pe același traseu. Zonele roșii încetinesc; zonele verzi
-        accelerează (DRS). Alege un scenariu DIL și rulează turul.
+        Două mașini pe același traseu. Zonele roșii marchează frânări-cheie; zonele verzi segmente de accelerație/DRS.
+        Alege un scenariu DIL și rulează turul.
       </p>
 
       {/* Scenario picker */}
