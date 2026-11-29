@@ -10,7 +10,7 @@ type HotspotId =
 
 interface Hotspot {
   id: HotspotId
-  /** Percent of viewer width (0–100). Fixed Cap3 side cam: nose toward screen left. */
+  /** Percent of viewer width (0–100). Fixed Cap2 side cam: nose toward screen left. */
   x: number
   /** Percent of viewer height (0–100). */
   y: number
@@ -22,8 +22,11 @@ interface Hotspot {
 }
 
 /**
- * Hotspot layout for fixed Cap 03 side profile (camera on +X; GLB nose screen-left).
+ * Hotspot layout for fixed Cap 02 side profile (camera on +X; GLB nose screen-left).
  * Guide fidelity only — 6 / 4 / 4 DOF copy unchanged from Slide 3.
+ *
+ * Photos: official astonmartin.com Valhalla brochure / model media
+ * (wheel, Bilstein spring-damper, carbon fibre monocoque tub).
  */
 const HOTSPOTS: readonly Hotspot[] = [
   {
@@ -33,8 +36,8 @@ const HOTSPOTS: readonly Hotspot[] = [
     label: 'Monococă',
     dof: '6 DOF',
     detail: 'Șasiu — translații x, y, z + rotații roll, pitch, yaw',
-    photo: '/images/am-official/am-ch07-doors.jpg',
-    photoAlt: 'Monococă Valhalla — cabină carbon cu uși deschise',
+    photo: '/images/am-official/am-ch02-monocoque.jpg',
+    photoAlt: 'Monococă carbon fibre Valhalla — tub AMPT',
   },
   {
     id: 'susp-front',
@@ -43,8 +46,8 @@ const HOTSPOTS: readonly Hotspot[] = [
     label: 'Suspensie față',
     dof: '4 DOF',
     detail: 'Cursa verticală a suspensiilor la fiecare roată (1 DOF × 4)',
-    photo: '/images/am-official/am-ch07-side.jpg',
-    photoAlt: 'Pasaj roată față Valhalla — zonă suspensie',
+    photo: '/images/am-official/am-ch02-suspension.jpg',
+    photoAlt: 'Arcuri și amortizoare Valhalla — ansamblu Bilstein DTX',
   },
   {
     id: 'susp-rear',
@@ -53,8 +56,8 @@ const HOTSPOTS: readonly Hotspot[] = [
     label: 'Suspensie spate',
     dof: '4 DOF',
     detail: 'Cursa verticală a suspensiilor la fiecare roată (1 DOF × 4)',
-    photo: '/images/am-official/am-ch07-aero-under.jpg',
-    photoAlt: 'Underbody Valhalla — structură punte spate',
+    photo: '/images/am-official/am-ch02-suspension.jpg',
+    photoAlt: 'Arcuri și amortizoare Valhalla — ansamblu Bilstein DTX',
   },
   {
     id: 'wheel-front',
@@ -63,8 +66,8 @@ const HOTSPOTS: readonly Hotspot[] = [
     label: 'Roată față',
     dof: '4 DOF',
     detail: 'Dinamica de rotație și alunecarea longitudinală a roților (1 DOF × 4)',
-    photo: '/images/am-official/am-ch07-front.jpg',
-    photoAlt: 'Detaliu față Valhalla — roată și caroserie',
+    photo: '/images/am-official/am-ch02-wheel.jpg',
+    photoAlt: 'Roată forjată Valhalla — jantă și frână carbon-ceramică',
   },
   {
     id: 'wheel-rear',
@@ -73,8 +76,8 @@ const HOTSPOTS: readonly Hotspot[] = [
     label: 'Roată spate',
     dof: '4 DOF',
     detail: 'Dinamica de rotație și alunecarea longitudinală a roților (1 DOF × 4)',
-    photo: '/images/am-official/am-ch03-fundamente.jpg',
-    photoAlt: 'Profil lateral Valhalla — roți și siluetă',
+    photo: '/images/am-official/am-ch02-wheel.jpg',
+    photoAlt: 'Roată forjată Valhalla — jantă și frână carbon-ceramică',
   },
 ] as const
 
@@ -116,7 +119,8 @@ function HotspotButton({
   )
 }
 
-function HotspotPopover({
+/** Right-rail info panel — Cap 6 placement pattern (outside the viewer frame). */
+function HotspotRailPanel({
   hotspot,
   onClose,
 }: {
@@ -125,30 +129,31 @@ function HotspotPopover({
 }) {
   const titleId = useId()
 
-  // md+: large panel docked to the right of the viewer (not near the marker).
-  // <md: fixed viewport bottom sheet — Cap3 viewer is too short for an in-frame overlay.
   return (
-    <div
+    <aside
       id={`dof-popover-${hotspot.id}`}
       role="dialog"
       aria-labelledby={titleId}
       data-testid={`dof-popover-${hotspot.id}`}
       className={[
-        'z-40 flex flex-col overflow-hidden border border-aero-ivory/12',
-        'bg-aero-ink/97 shadow-[0_20px_48px_rgb(0_0_0_/0.6)] backdrop-blur-md',
-        // Mobile — fixed to the screen so body text stays readable
-        'fixed inset-x-3 bottom-3 top-auto max-h-[min(70vh,26rem)]',
-        // md+ — right-docked inside the diagram frame
-        'md:absolute md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[min(26rem,42%)]',
+        'flex h-full min-h-0 flex-col overflow-hidden',
+        'border border-aero-ivory/12 bg-aero-ink/97',
+        'shadow-[0_20px_48px_rgb(0_0_0_/0.45)] backdrop-blur-md',
+        // Mobile: fixed bottom sheet for readable body copy
+        'fixed inset-x-3 bottom-3 top-auto z-40 max-h-[min(70vh,26rem)]',
+        // lg+: sit in the right column (not absolute over the GLB)
+        'lg:static lg:z-auto lg:max-h-none lg:shadow-none',
       ].join(' ')}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="relative h-[5.5rem] shrink-0 overflow-hidden bg-aero-void sm:h-[6.5rem] md:h-[10.5rem]">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-aero-void sm:aspect-[5/3] lg:aspect-[16/10]">
         <img
+          key={hotspot.photo}
           src={hotspot.photo}
           alt={hotspot.photoAlt}
           className="h-full w-full object-cover object-center"
-          loading="lazy"
+          loading="eager"
+          decoding="async"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-aero-ink/80 via-transparent to-transparent" />
       </div>
@@ -170,16 +175,34 @@ function HotspotPopover({
         <button
           type="button"
           onClick={onClose}
-          className="font-ui mt-4 shrink-0 self-start text-[10px] tracking-[0.35em] text-aero-mist/55 uppercase transition-colors hover:text-aero-ivory md:mt-auto md:pt-4 sm:text-[11px]"
+          className="font-ui mt-4 shrink-0 self-start text-[10px] tracking-[0.35em] text-aero-mist/55 uppercase transition-colors hover:text-aero-ivory lg:mt-auto lg:pt-4 sm:text-[11px]"
         >
           Închide
         </button>
       </div>
+    </aside>
+  )
+}
+
+function HotspotRailIdle() {
+  return (
+    <div
+      className="hidden h-full min-h-[14rem] flex-col justify-center border border-dashed border-aero-ivory/10 bg-aero-ink/40 px-5 py-8 lg:flex"
+      data-testid="dof-rail-idle"
+      aria-hidden
+    >
+      <p className="font-ui text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
+        Detaliu componentă
+      </p>
+      <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/65">
+        Apasă «+» pe monococă, suspensii sau roți pentru fotografie oficială
+        Valhalla și explicația DOF.
+      </p>
     </div>
   )
 }
 
-/** Cap 03 — Schemă 14 DOF pe Valhalla GLB (side view fix), cu hotspots interactive. */
+/** Cap 02 — Schemă 14 DOF pe Valhalla GLB (side view fix), cu hotspots + right rail. */
 export function Dof14Diagram() {
   const [activeId, setActiveId] = useState<HotspotId | null>(null)
   const rootRef = useRef<HTMLElement>(null)
@@ -197,7 +220,7 @@ export function Dof14Diagram() {
   return (
     <figure
       ref={rootRef}
-      className="mt-10 max-w-[960px] border-t border-aero-ivory/10 pt-8"
+      className="mt-10 w-full border-t border-aero-ivory/10 pt-8"
       data-testid="diagram-dof14"
       onClick={() => setActiveId(null)}
     >
@@ -208,21 +231,40 @@ export function Dof14Diagram() {
         </span>
       </figcaption>
 
-      <div className="relative overflow-visible border border-aero-ivory/8 bg-gradient-to-b from-aero-ink to-aero-void">
-        <Cap03DofViewer />
+      {/* Cap 6 pattern: viewer left / dynamic info rail right (outside image box).
+          items-start keeps the GLB frame height locked to aspect-ratio — never
+          stretch to match the taller rail (that would drift % hotspot coords). */}
+      <div
+        className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14"
+        data-testid="dof14-rail"
+      >
+        <div className="min-w-0 lg:col-span-7">
+          <div className="relative overflow-visible border border-aero-ivory/8 bg-gradient-to-b from-aero-ink to-aero-void">
+            <Cap03DofViewer />
 
-        {HOTSPOTS.map((h) => (
-          <HotspotButton
-            key={h.id}
-            hotspot={h}
-            active={activeId === h.id}
-            onToggle={() => setActiveId((cur) => (cur === h.id ? null : h.id))}
-          />
-        ))}
+            {HOTSPOTS.map((h) => (
+              <HotspotButton
+                key={h.id}
+                hotspot={h}
+                active={activeId === h.id}
+                onToggle={() =>
+                  setActiveId((cur) => (cur === h.id ? null : h.id))
+                }
+              />
+            ))}
+          </div>
+        </div>
 
-        {active ? (
-          <HotspotPopover hotspot={active} onClose={() => setActiveId(null)} />
-        ) : null}
+        <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+          {active ? (
+            <HotspotRailPanel
+              hotspot={active}
+              onClose={() => setActiveId(null)}
+            />
+          ) : (
+            <HotspotRailIdle />
+          )}
+        </div>
       </div>
 
       <p className="font-ui mt-4 text-[11px] tracking-[0.35px] text-aero-mist/50">
