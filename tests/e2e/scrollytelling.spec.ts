@@ -174,8 +174,12 @@ test.describe('Mockup 10 capitole E2E (ghid)', () => {
     await expect(cadru).toContainText(
       /Sisteme Integrate de Aerodinamică Activă/i,
     )
-    // Cap 1 is title-only — lime number + headline, no body copy.
+    // Cap 1 A3 cinema title — headline only (no lime 01, no body copy).
     await expect(page.getByTestId('chapter-cadru-bullets')).toHaveCount(0)
+    await expect(page.getByTestId('chapter-cadru-scroll-hint')).toBeVisible()
+    await expect(
+      page.getByTestId('chapter-cadru').getByText(/^01$/),
+    ).toHaveCount(0)
     await expect(cadru).not.toContainText(/PI-ROM/i)
     await expect(cadru).not.toContainText(/Politecnico di Torino/i)
 

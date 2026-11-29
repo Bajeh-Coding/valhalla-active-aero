@@ -100,11 +100,11 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
       'Optimizing Hypercar Performance via Active Aerodynamics & Mechatronic Control',
     headline:
       'Sisteme Integrate de Aerodinamică Activă și Control Mecatronic pe Hypercar-ul Aston Martin Valhalla',
-    /** Cap 1 is title-only — no subtitle, bullets, diagrams, or other body copy. */
+    /** Cap 1 is cinema title-only (A3) — no number, no body copy. */
     bullets: [],
     image: {
-      src: '/images/am-official/am-ch01-intro.jpg',
-      objectPosition: '50% 40%',
+      src: '/images/am-official/am-hero.jpg',
+      objectPosition: '50% 42%',
       sourceUrl:
         'https://www.astonmartin.com/-/media/models---valhalla-2026-relaunch/exterior-banner.jpg',
     },
