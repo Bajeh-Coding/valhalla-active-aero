@@ -238,9 +238,9 @@ export function NurburgringLapSim() {
         VI-Driver vs Pilot Uman DIL
       </h3>
       <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
-        Două mașini pe același traseu (centru SVG — nu o racing line optimizată pe apex). Zonele roșii
-        marchează frânări-cheie schematice; zonele verzi segmente lungi de accelerație/DRS pe silueta
-        Nordschleife. Alege un scenariu DIL și rulează turul.
+        Două mașini pe o linie de racing schematică (apex/exit pe silueta Nordschleife, după ghidul
+        Full Grip 24h). Zonele roșii = frânări-cheie; zonele verzi = push/DRS (incl. Flugplatz,
+        Pflanzgarten, Döttinger). Alege un scenariu DIL și rulează turul.
       </p>
 
       {/* Scenario picker */}
@@ -352,7 +352,7 @@ export function NurburgringLapSim() {
           data-testid="nurb-track-svg"
         >
           <title>
-            Nürburgring Nordschleife — traseu după harta Wikipedia (Pitlane02)
+            Nürburgring Nordschleife — racing line schematică (Full Grip 24h)
           </title>
 
           {/* Soft track glow */}
@@ -402,10 +402,10 @@ export function NurburgringLapSim() {
             </text>
           </g>
 
-          {/* Landmark ticks — midpoints sampled on OUR traced path progress */}
+          {/* Landmark ticks — Full Grip sector anchors on racing-line path */}
           <text
             x={188}
-            y={508}
+            y={500}
             fill="rgb(47 158 106 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -414,7 +414,7 @@ export function NurburgringLapSim() {
           </text>
           <text
             x={152}
-            y={318}
+            y={308}
             fill="rgb(196 74 58 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
@@ -432,8 +432,8 @@ export function NurburgringLapSim() {
           </text>
           <text
             x={628}
-            y={248}
-            fill="rgb(196 74 58 / 0.85)"
+            y={228}
+            fill="rgb(47 158 106 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
