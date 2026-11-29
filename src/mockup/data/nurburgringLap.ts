@@ -68,6 +68,8 @@ export interface TrackZone {
   end: number
   /** Landmark label (Romanian / circuit name). */
   label: string
+  /** Relative visual/physics weight in its kind (default 1). */
+  intensity?: number
 }
 
 /**
@@ -75,56 +77,127 @@ export interface TrackZone {
  * Calibrated against media/nurburgring/zones-reference.png.
  */
 export const TRACK_ZONES: readonly TrackZone[] = [
-  { id: 'hatzenbach', kind: 'neutral', start: 0.0, end: 0.08, label: 'Hatzenbach' },
+  {
+    id: 'tiergarten-entry',
+    kind: 'brake',
+    start: 0.0,
+    end: 0.04,
+    label: 'Tiergarten / Hohenrain',
+    intensity: 1.25,
+  },
+  {
+    id: 'hatzenbach',
+    kind: 'neutral',
+    start: 0.04,
+    end: 0.10,
+    label: 'Hatzenbach',
+  },
   {
     id: 'flugplatz',
     kind: 'drs',
-    start: 0.08,
+    start: 0.10,
     end: 0.15,
     label: 'Quiddelbacher Höhe / Flugplatz',
+    intensity: 1.1,
   },
-  { id: 'aremberg', kind: 'brake', start: 0.15, end: 0.23, label: 'Aremberg' },
+  {
+    id: 'aremberg',
+    kind: 'brake',
+    start: 0.15,
+    end: 0.20,
+    label: 'Aremberg',
+    intensity: 1.15,
+  },
   {
     id: 'fuchsroehre',
     kind: 'neutral',
-    start: 0.23,
-    end: 0.5,
-    label: 'Fuchsröhre – Adenauer Forst',
+    start: 0.20,
+    end: 0.28,
+    label: 'Fuchsröhre',
   },
   {
-    id: 'karussell',
-    kind: 'neutral',
-    start: 0.5,
-    end: 0.66,
-    label: 'Karussell – Hohe Acht',
-  },
-  {
-    id: 'pflanzgarten',
+    id: 'adenauer-forst',
     kind: 'brake',
-    start: 0.66,
-    end: 0.75,
-    label: 'Pflanzgarten',
+    start: 0.28,
+    end: 0.34,
+    label: 'Adenauer Forst',
+    intensity: 1.15,
   },
   {
-    id: 'galgenkopf',
+    id: 'metzgesfeld-kallenhard',
     kind: 'neutral',
-    start: 0.75,
-    end: 0.82,
-    label: 'Schwalbenschwanz – Galgenkopf',
+    start: 0.34,
+    end: 0.42,
+    label: 'Metzgesfeld / Kallenhard',
+  },
+  {
+    id: 'wehrseifen-exmuehle',
+    kind: 'brake',
+    start: 0.42,
+    end: 0.46,
+    label: 'Wehrseifen / Ex-Mühle',
+    intensity: 1.1,
+  },
+  {
+    id: 'bergwerk',
+    kind: 'neutral',
+    start: 0.46,
+    end: 0.54,
+    label: 'Bergwerk',
+  },
+  {
+    id: 'kesselchen',
+    kind: 'drs',
+    start: 0.54,
+    end: 0.62,
+    label: 'Kesselchen / Klostertal',
+    intensity: 1.05,
+  },
+  {
+    id: 'karussell-hohe-acht',
+    kind: 'brake',
+    start: 0.62,
+    end: 0.68,
+    label: 'Karussell / Hohe Acht',
+    intensity: 1.2,
+  },
+  {
+    id: 'wippermann',
+    kind: 'neutral',
+    start: 0.68,
+    end: 0.74,
+    label: 'Wippermann / Eschbach',
+  },
+  {
+    id: 'brunnchen-pflanzgarten',
+    kind: 'brake',
+    start: 0.74,
+    end: 0.79,
+    label: 'Brünnchen / Pflanzgarten',
+    intensity: 1.2,
+  },
+  {
+    id: 'schwalbenschwanz',
+    kind: 'neutral',
+    start: 0.79,
+    end: 0.84,
+    label: 'Schwalbenschwanz / Galgenkopf',
   },
   {
     id: 'doettinger',
     kind: 'drs',
-    start: 0.82,
-    end: 0.92,
+    start: 0.84,
+    end: 0.93,
     label: 'Döttinger Höhe',
+    intensity: 1.3,
   },
   {
-    id: 'tiergarten',
+    id: 'tiergarten-finish',
     kind: 'brake',
-    start: 0.92,
+    start: 0.93,
     end: 1.0,
     label: 'Tiergarten / Hohenrain',
+    intensity: 1.15,
   },
 ] as const
 
