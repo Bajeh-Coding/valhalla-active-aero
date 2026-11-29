@@ -299,10 +299,11 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
     number: 5,
     label: 'DIL',
     kicker: '05',
-    actionTitle: 'Active Aero Yields a Net -2.55s Lap Time Cut on Nürburgring GP',
-    headline: 'Validarea pe Simulatorul Static DIL (Nürburgring GP)',
+    actionTitle:
+      'Active Aero Yields a Net -2.55s Lap Time Cut on Nürburgring Nordschleife',
+    headline: 'Validarea pe Simulatorul Static DIL (Nürburgring Nordschleife)',
     bullets: [
-      'Setup Testare DIL (Driver-in-the-Loop): Simulator profesional VI-Grade DIL la Udine (Italia), pe circuitul virtual Nürburgring GP.',
+      'Setup Testare DIL (Driver-in-the-Loop): Simulator profesional VI-Grade DIL la Udine (Italia), pe circuitul virtual Nürburgring Nordschleife.',
       'Pasiv Original Aero: 115.48s (VI-Driver) | 134.82s (Pilot Uman DIL)',
       'Pasiv Nou Aero (50/50): 114.08s (VI-Driver) | 131.61s (Pilot Uman DIL)',
       'ACTIV MaxP Aero Mode: 112.29s (VI-Driver) | 129.06s (Pilot Uman DIL)',
@@ -320,7 +321,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
       caption:
         'Figura 6.1: Comparația Timpilor pe Tur pe Nürburgring GP (VI-Driver vs. Pilot Uman DIL)',
     },
-    /** Right-rail GP dual-car lap sim (VI grey vs Pilot AM green). */
+    /** Right-rail Nordschleife dual-car lap sim (VI grey vs Pilot AM green). */
     lapSim: true,
   },
 

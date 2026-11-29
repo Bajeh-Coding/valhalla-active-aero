@@ -476,7 +476,7 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
     expect(errors, errors.join('\n')).toEqual([])
   })
 
-  test('Cap 5 GP lap sim scenarios + reduced-motion finish', async ({
+  test('Cap 5 Nordschleife lap sim scenarios + reduced-motion finish', async ({
     page,
   }) => {
     // gotoApp uses reduced-motion — run jumps straight to finished times.
