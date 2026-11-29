@@ -309,7 +309,7 @@ input[type="range"].aero-range::-moz-range-thumb {
   background: #05070a;
 }
 
-/* Cap 5 — Nordschleife lap sim stage */
+/* Cap 5 — Nürburgring GP lap sim stage */
 .nurb-track-stage {
   background:
     radial-gradient(ellipse 80% 60% at 65% 35%, rgb(0 102 94 / 0.12), transparent 55%),
