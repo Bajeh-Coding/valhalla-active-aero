@@ -320,7 +320,7 @@ export const MOCK_CHAPTERS: readonly MockChapter[] = [
       caption:
         'Figura 6.1: Comparația Timpilor pe Tur pe Nürburgring GP (VI-Driver vs. Pilot Uman DIL)',
     },
-    /** Right-rail Nordschleife dual-car lap sim (VI grey vs Pilot AM green). */
+    /** Right-rail GP dual-car lap sim (VI grey vs Pilot AM green). */
     lapSim: true,
   },
 

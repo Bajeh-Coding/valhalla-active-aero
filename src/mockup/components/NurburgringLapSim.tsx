@@ -11,10 +11,11 @@ import {
 import {
   ANIM_DURATION_S,
   CAR_COLORS,
+  GP_STRECKE_PATH,
   LAP_SCENARIOS,
-  NORDSCHLEIFE_PATH,
   TRACK_ZONE_CALLOUTS,
   TRACK_ZONES,
+  ZONE_COLORS,
   type LapScenarioId,
   buildTimeMap,
   formatLapTime,
@@ -61,7 +62,7 @@ function ZoneStrokes({
     if (!el) return
     const len = el.getTotalLength()
     if (!len) return
-    const next = TRACK_ZONES.filter((z) => z.kind !== 'neutral').map((z) => {
+    const next = TRACK_ZONES.map((z) => {
       const start = z.start * len
       const end = z.end * len
       const span = Math.max(0, end - start)
@@ -71,7 +72,7 @@ function ZoneStrokes({
         kind: z.kind,
         dash: `${span} ${gap}`,
         offset: -z.start * len,
-        color: z.kind === 'brake' ? '#d24e3f' : '#35ad74',
+        color: ZONE_COLORS[z.kind],
         width: 4.8 + 2.2 * (z.intensity ?? 1),
       }
     })
@@ -83,7 +84,7 @@ function ZoneStrokes({
       {segs.map((s) => (
         <path
           key={s.id}
-          d={NORDSCHLEIFE_PATH}
+          d={GP_STRECKE_PATH}
           fill="none"
           stroke={s.color}
           strokeWidth={s.width}
@@ -91,8 +92,8 @@ function ZoneStrokes({
           strokeLinejoin="round"
           strokeDasharray={s.dash}
           strokeDashoffset={s.offset}
-          opacity={s.kind === 'brake' ? 0.85 : 0.8}
-          className={s.kind === 'drs' ? 'nurb-zone-drs' : 'nurb-zone-brake'}
+          opacity={s.kind === 'aerobrake' ? 0.88 : 0.8}
+          className={`nurb-zone-${s.kind}`}
         />
       ))}
     </>
@@ -112,7 +113,7 @@ function CarDot({
   label: string
   testId: string
 }) {
-  const [pt, setPt] = useState({ x: 347.0, y: 448.5, angle: 0 })
+  const [pt, setPt] = useState({ x: 785.0, y: 506.0, angle: 0 })
 
   useLayoutEffect(() => {
     const el = pathRef.current
@@ -164,8 +165,8 @@ function CarDot({
 }
 
 /**
- * Cap 5 right-rail — top-down Nordschleife dual-car lap simulation.
- * VI-Driver (grey) vs Pilot Uman DIL (Aston Martin green); three DIL scenarios.
+ * Cap 5 right-rail — top-down Nürburgring GP dual-car lap simulation.
+ * VI-Driver (grey) vs Pilot Uman DIL; zones = Valhalla DRS / MaxP / Aerobrake.
  */
 export function NurburgringLapSim() {
   const pathRef = useRef<SVGPathElement | null>(null)
@@ -247,18 +248,18 @@ export function NurburgringLapSim() {
     <aside
       className="chapter-reveal min-w-0 overflow-x-hidden border-t border-aero-ivory/10 pt-8 lg:border-t-0 lg:border-l lg:border-aero-ivory/10 lg:pt-0 lg:pl-8"
       data-testid="nurburgring-lap-sim"
-      aria-label="Simulare tur Nürburgring — VI-Driver vs Pilot Uman DIL"
+      aria-label="Simulare tur Nürburgring GP — VI-Driver vs Pilot Uman DIL"
     >
       <p className="font-ui text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
-        Simulare tur · Nürburgring Nordschleife
+        Simulare tur · Nürburgring GP-Strecke
       </p>
       <h3 className="font-display mt-3 text-[clamp(1.15rem,2vw,1.45rem)] leading-[1.2] font-normal tracking-normal text-aero-ivory">
         VI-Driver vs Pilot Uman DIL
       </h3>
       <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
-        Două mașini pe silueta Nordschleife (linie continuă; mașinile au un bias ușor de apex).
-        Zonele roșu/verde urmează Coach Dave Nordschleife (nu GP-Strecke): Schwedenkreuz push,
-        Aremberg/AF/Brünnchen brake, Döttinger flat. Alege un scenariu DIL și rulează turul.
+        Două mașini pe GP-Strecke, pe o linie tip F1 (bias apex pe mașini). Zonele urmează
+        Active Aero Valhalla: DRS pe drepte, MaxP în viraj, Aerobrake pe frânările grele
+        (T1 / Dunlop / Veedol). Alege un scenariu DIL și rulează turul.
       </p>
 
       {/* Scenario picker */}
@@ -366,16 +367,17 @@ export function NurburgringLapSim() {
           viewBox="0 0 840 620"
           className="relative z-[1] h-auto w-full"
           role="img"
-          aria-label="Nürburgring Nordschleife — vedere de sus"
+          aria-label="Nürburgring GP-Strecke — vedere de sus"
           data-testid="nurb-track-svg"
         >
           <title>
-            Nürburgring Nordschleife — siluetă continuă, zone Full Grip 24h
+            Nürburgring GP-Strecke — linie tip F1, zone Valhalla DRS / MaxP /
+            Aerobrake
           </title>
 
           {/* Soft track glow */}
           <path
-            d={NORDSCHLEIFE_PATH}
+            d={GP_STRECKE_PATH}
             fill="none"
             stroke="rgb(248 247 244 / 0.08)"
             strokeWidth={14}
@@ -389,7 +391,7 @@ export function NurburgringLapSim() {
           {/* Main track line */}
           <path
             ref={pathRef}
-            d={NORDSCHLEIFE_PATH}
+            d={GP_STRECKE_PATH}
             fill="none"
             stroke="rgb(248 247 244 / 0.72)"
             strokeWidth={2.25}
@@ -398,8 +400,8 @@ export function NurburgringLapSim() {
             data-testid="nurb-track-path"
           />
 
-          {/* Start / Finish mark — Pitlane02 path S/F */}
-          <g transform="translate(347 448.5)" data-testid="nurb-start-finish">
+          {/* Start / Finish mark — GP path origin near bottom-right */}
+          <g transform="translate(785 506)" data-testid="nurb-start-finish">
             <line
               x1={-10}
               y1={8}
@@ -409,8 +411,9 @@ export function NurburgringLapSim() {
               strokeWidth={2}
             />
             <text
-              x={14}
-              y={18}
+              x={-14}
+              y={22}
+              textAnchor="end"
               fill="rgb(196 223 0 / 0.75)"
               fontSize={11}
               fontFamily="AstonMartinSans, sans-serif"
@@ -420,51 +423,60 @@ export function NurburgringLapSim() {
             </text>
           </g>
 
-          {/* Landmark ticks — Full Grip sector anchors on racing-line path */}
+          {/* Landmark ticks — GP sector anchors (path-sampled) */}
           <text
-            x={188}
-            y={500}
-            fill="rgb(160 170 180 / 0.85)"
+            x={500}
+            y={318}
+            fill="rgb(210 78 63 / 0.9)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
-            Flugplatz
+            T1 Yokohama
           </text>
           <text
-            x={152}
-            y={308}
-            fill="rgb(196 74 58 / 0.85)"
+            x={530}
+            y={188}
+            fill="rgb(196 223 0 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
-            Aremberg
+            Mercedes-Arena
           </text>
           <text
-            x={568}
-            y={92}
-            fill="rgb(196 74 58 / 0.85)"
+            x={48}
+            y={105}
+            fill="rgb(196 223 0 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
-            Karussell
+            Dunlop
           </text>
           <text
-            x={628}
-            y={228}
-            fill="rgb(47 158 106 / 0.9)"
+            x={210}
+            y={168}
+            fill="rgb(196 223 0 / 0.85)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
-            Pflanzgarten
+            Schumacher-S
           </text>
           <text
-            x={448}
-            y={360}
-            fill="rgb(47 158 106 / 0.9)"
+            x={540}
+            y={148}
+            fill="rgb(53 173 116 / 0.95)"
             fontSize={10}
             fontFamily="AstonMartinSans, sans-serif"
           >
-            Döttinger Höhe
+            ADVAN
+          </text>
+          <text
+            x={640}
+            y={248}
+            fill="rgb(210 78 63 / 0.9)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Veedol
           </text>
 
           {proMode && (
@@ -473,16 +485,18 @@ export function NurburgringLapSim() {
                 <g key={c.zoneId} transform={`translate(${c.x} ${c.y})`}>
                   <circle
                     r={2.8}
-                    fill={c.kind === 'brake' ? '#d24e3f' : '#35ad74'}
+                    fill={ZONE_COLORS[c.kind]}
                     opacity={0.95}
                   />
                   <text
                     x={c.anchor === 'end' ? -8 : 8}
                     y={-5}
                     fill={
-                      c.kind === 'brake'
+                      c.kind === 'aerobrake'
                         ? 'rgb(220 120 108 / 0.98)'
-                        : 'rgb(112 224 162 / 0.98)'
+                        : c.kind === 'maxp'
+                          ? 'rgb(210 230 80 / 0.98)'
+                          : 'rgb(112 224 162 / 0.98)'
                     }
                     fontSize={9}
                     textAnchor={c.anchor ?? 'start'}
@@ -531,16 +545,20 @@ export function NurburgringLapSim() {
           Pilot Uman DIL
         </span>
         <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
-          <span className="inline-block h-1.5 w-4 bg-[#c44a3a]" />
-          Zone frânare
+          <span className="inline-block h-1.5 w-4 bg-[#35ad74]" />
+          DRS
         </span>
         <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
-          <span className="inline-block h-1.5 w-4 bg-[#2f9e6a]" />
-          Zone accelerație / DRS
+          <span className="inline-block h-1.5 w-4 bg-[#c4df00]" />
+          MaxP
+        </span>
+        <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
+          <span className="inline-block h-1.5 w-4 bg-[#d24e3f]" />
+          Aerobrake
         </span>
         <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
           <span className="inline-block h-2 w-2 rounded-full border border-aero-ivory/40" />
-          Mod detaliat: etichete sectoare
+          Mod detaliat: etichete zone
         </span>
       </div>
 
