@@ -17,7 +17,7 @@ export function ChapterSection({
   priorityMedia = false,
 }: ChapterSectionProps) {
   const n = String(chapter.number).padStart(2, '0')
-  /** Cap 1: lime number + headline only — no label, body copy, or diagrams. */
+  /** Cap 1 A3: cinema title page — no lime number, no body copy. */
   const titleOnly = chapter.number === 1
   /** Cap 2: no «Kamm» (or other) label under the title. */
   const hideLabel = titleOnly || chapter.number === 2
@@ -57,6 +57,40 @@ export function ChapterSection({
   const revealStyle = (i: number): CSSProperties =>
     ({ ['--reveal-i' as string]: i })
 
+  if (titleOnly) {
+    return (
+      <section
+        id={`chapter-${chapter.id}`}
+        data-chapter-id={chapter.id}
+        data-testid={`chapter-${chapter.id}`}
+        className="chapter-section chapter-section--title-screen relative overflow-hidden scroll-mt-16"
+      >
+        <ChapterMedia
+          chapter={chapter}
+          priority={priorityMedia}
+          fillViewport
+        />
+        <div className="relative z-10 flex h-full flex-col justify-end">
+          <div className="chapter-reveal chapter-reveal-stagger mx-auto w-full max-w-[1120px] px-6 pb-14 text-center md:px-10 md:pb-16">
+            <h2
+              className="chapter-reveal-item font-display text-[clamp(1.75rem,2.7vw,2.625rem)] leading-[1.2] font-normal tracking-normal text-aero-ivory [text-shadow:0_2px_28px_rgba(5,7,10,0.55)]"
+              style={revealStyle(0)}
+            >
+              {chapter.headline}
+            </h2>
+            <p
+              className="chapter-reveal-item font-ui luxury-pulse mt-7 text-[11px] font-medium tracking-[0.28em] text-aero-mist/70 uppercase"
+              style={revealStyle(1)}
+              data-testid={`chapter-${chapter.id}-scroll-hint`}
+            >
+              Derulează
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   const mainColumn = (
     <>
       <div
@@ -69,9 +103,7 @@ export function ChapterSection({
           {n}
         </p>
         <h2
-          className={`chapter-reveal-item font-display text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory ${
-            titleOnly ? 'mt-2' : 'mt-3'
-          }`}
+          className="chapter-reveal-item font-display mt-3 text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.15] font-normal tracking-normal text-aero-ivory"
           style={revealStyle(ri.headline)}
         >
           {chapter.headline}
@@ -343,22 +375,11 @@ export function ChapterSection({
       id={`chapter-${chapter.id}`}
       data-chapter-id={chapter.id}
       data-testid={`chapter-${chapter.id}`}
-      className={
-        titleOnly
-          ? 'chapter-section chapter-section--title-screen relative scroll-mt-16 border-t border-aero-ivory/6'
-          : 'chapter-section relative scroll-mt-16 border-t border-aero-ivory/6'
-      }
+      className="chapter-section relative scroll-mt-16 border-t border-aero-ivory/6"
     >
       <ChapterMedia chapter={chapter} priority={priorityMedia} />
 
-      {/* Cap 1 title-only: tight top padding keeps lime number + headline high in the viewport. */}
-      <div
-        className={
-          titleOnly
-            ? 'mx-auto max-w-[1400px] px-6 pt-5 pb-12 md:px-10 md:pt-6 md:pb-16'
-            : 'mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24'
-        }
-      >
+      <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
         {hasSurfaces ? (
           <>
             {/*

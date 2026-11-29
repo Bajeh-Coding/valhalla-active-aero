@@ -255,11 +255,12 @@ input[type="range"].aero-range::-moz-range-thumb {
 }
 
 /*
-  Cap 1 title screen — exactly one user viewport tall so Cap 2 starts
-  only after scrolling past Cap 1. svh fallback, then dvh (dynamic
-  mobile chrome). Fixed number nav overlays; scroll-mt-16 handles jumps.
+  Cap 1 A3 cinema title — exactly one viewport so Cap 2 never peeks.
+  Absolute full-bleed media + lower-third title; svh then dvh.
 */
 .chapter-section--title-screen {
+  height: 100svh;
+  height: 100dvh;
   min-height: 100svh;
   min-height: 100dvh;
   box-sizing: border-box;
