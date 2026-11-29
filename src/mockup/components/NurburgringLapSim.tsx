@@ -238,9 +238,9 @@ export function NurburgringLapSim() {
         VI-Driver vs Pilot Uman DIL
       </h3>
       <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
-        Două mașini pe o linie de racing schematică (apex/exit pe silueta Nordschleife, după ghidul
-        Full Grip 24h). Zonele roșii = frânări-cheie; zonele verzi = push/DRS (incl. Flugplatz,
-        Pflanzgarten, Döttinger). Alege un scenariu DIL și rulează turul.
+        Două mașini pe silueta Nordschleife (o singură linie continuă). Zonele roșii/verzi urmează
+        ghidul Full Grip 24h (frână vs push/DRS: Flugplatz, Aremberg, AF, Pflanzgarten, Döttinger…).
+        Alege un scenariu DIL și rulează turul.
       </p>
 
       {/* Scenario picker */}
@@ -352,7 +352,7 @@ export function NurburgringLapSim() {
           data-testid="nurb-track-svg"
         >
           <title>
-            Nürburgring Nordschleife — racing line schematică (Full Grip 24h)
+            Nürburgring Nordschleife — siluetă continuă, zone Full Grip 24h
           </title>
 
           {/* Soft track glow */}
