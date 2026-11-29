@@ -1,0 +1,508 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from 'react'
+import {
+  ANIM_DURATION_S,
+  CAR_COLORS,
+  LAP_SCENARIOS,
+  NORDSCHLEIFE_PATH,
+  TRACK_ZONES,
+  type LapScenarioId,
+  buildTimeMap,
+  formatLapTime,
+  getScenario,
+  progressAtTime,
+  wallClockScale,
+} from '../data/nurburgringLap'
+
+type RunState = 'idle' | 'running' | 'finished'
+
+function subscribeReducedMotion(cb: () => void) {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
+
+function getReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function useReducedMotion() {
+  return useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false)
+}
+
+/** Sample zone stroke segments from the master path length. */
+function ZoneStrokes({
+  pathRef,
+}: {
+  pathRef: RefObject<SVGPathElement | null>
+}) {
+  const [segs, setSegs] = useState<
+    {
+      id: string
+      kind: string
+      dash: string
+      offset: number
+      color: string
+      width: number
+    }[]
+  >([])
+
+  useEffect(() => {
+    const el = pathRef.current
+    if (!el) return
+    const len = el.getTotalLength()
+    if (!len) return
+    const next = TRACK_ZONES.filter((z) => z.kind !== 'neutral').map((z) => {
+      const start = z.start * len
+      const end = z.end * len
+      const span = Math.max(0, end - start)
+      const gap = Math.max(0, len - span)
+      return {
+        id: z.id,
+        kind: z.kind,
+        dash: `${span} ${gap}`,
+        offset: -z.start * len,
+        color: z.kind === 'brake' ? '#c44a3a' : '#2f9e6a',
+        width: z.kind === 'drs' && z.id === 'doettinger' ? 7 : 5.5,
+      }
+    })
+    setSegs(next)
+  }, [pathRef])
+
+  return (
+    <>
+      {segs.map((s) => (
+        <path
+          key={s.id}
+          d={NORDSCHLEIFE_PATH}
+          fill="none"
+          stroke={s.color}
+          strokeWidth={s.width}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={s.dash}
+          strokeDashoffset={s.offset}
+          opacity={s.kind === 'brake' ? 0.85 : 0.8}
+          className={s.kind === 'drs' ? 'nurb-zone-drs' : 'nurb-zone-brake'}
+        />
+      ))}
+    </>
+  )
+}
+
+function CarDot({
+  pathRef,
+  progress,
+  color,
+  label,
+  testId,
+}: {
+  pathRef: RefObject<SVGPathElement | null>
+  progress: number
+  color: string
+  label: string
+  testId: string
+}) {
+  const [pt, setPt] = useState({ x: 175, y: 555, angle: 0 })
+
+  useLayoutEffect(() => {
+    const el = pathRef.current
+    if (!el) return
+    const len = el.getTotalLength()
+    const d = Math.min(1, Math.max(0, progress)) * len
+    const p = el.getPointAtLength(d)
+    const p2 = el.getPointAtLength(Math.min(len, d + 3))
+    const angle = (Math.atan2(p2.y - p.y, p2.x - p.x) * 180) / Math.PI
+    setPt({ x: p.x, y: p.y, angle })
+  }, [pathRef, progress])
+
+  return (
+    <g
+      data-testid={testId}
+      transform={`translate(${pt.x} ${pt.y}) rotate(${pt.angle})`}
+      aria-label={label}
+    >
+      <ellipse
+        cx={0}
+        cy={0}
+        rx={14}
+        ry={7}
+        fill={color}
+        stroke="#05070a"
+        strokeWidth={1.75}
+      />
+      <circle cx={5} cy={0} r={2} fill="#f8f7f4" opacity={0.9} />
+    </g>
+  )
+}
+
+/**
+ * Cap 5 right-rail — top-down Nordschleife dual-car lap simulation.
+ * VI-Driver (grey) vs Pilot Uman DIL (Aston Martin green); three DIL scenarios.
+ */
+export function NurburgringLapSim() {
+  const pathRef = useRef<SVGPathElement | null>(null)
+  const rafRef = useRef<number | null>(null)
+  const startWallRef = useRef<number>(0)
+  const reduced = useReducedMotion()
+
+  const [scenarioId, setScenarioId] = useState<LapScenarioId>('pasiv-original')
+  const [runState, setRunState] = useState<RunState>('idle')
+  const [simT, setSimT] = useState(0)
+
+  const scenario = useMemo(() => getScenario(scenarioId), [scenarioId])
+  const viMap = useMemo(() => buildTimeMap(scenario, 'vi'), [scenario])
+  const dilMap = useMemo(() => buildTimeMap(scenario, 'dil'), [scenario])
+  const scale = useMemo(() => wallClockScale(scenario), [scenario])
+
+  const viProgress = progressAtTime(viMap, Math.min(simT, scenario.viTimeS))
+  const dilProgress = progressAtTime(dilMap, Math.min(simT, scenario.dilTimeS))
+  const viDone = simT >= scenario.viTimeS
+  const dilDone = simT >= scenario.dilTimeS
+  const bothDone = viDone && dilDone
+
+  const stopRaf = useCallback(() => {
+    if (rafRef.current != null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+  }, [])
+
+  const tick = useCallback(
+    (now: number) => {
+      const elapsedWall = (now - startWallRef.current) / 1000
+      const nextSim = Math.min(elapsedWall / scale, scenario.dilTimeS)
+      setSimT(nextSim)
+      if (nextSim >= scenario.dilTimeS) {
+        setRunState('finished')
+        rafRef.current = null
+        return
+      }
+      rafRef.current = requestAnimationFrame(tick)
+    },
+    [scale, scenario.dilTimeS],
+  )
+
+  const startRun = useCallback(() => {
+    stopRaf()
+    setSimT(0)
+    if (reduced) {
+      setSimT(scenario.dilTimeS)
+      setRunState('finished')
+      return
+    }
+    setRunState('running')
+    startWallRef.current = performance.now()
+    rafRef.current = requestAnimationFrame(tick)
+  }, [reduced, scenario.dilTimeS, stopRaf, tick])
+
+  const selectScenario = useCallback(
+    (id: LapScenarioId) => {
+      stopRaf()
+      setScenarioId(id)
+      setSimT(0)
+      setRunState('idle')
+    },
+    [stopRaf],
+  )
+
+  useEffect(() => () => stopRaf(), [stopRaf])
+
+  // Auto-restart mid-switch already handled; keep clocks honest when maps change mid-idle.
+  useEffect(() => {
+    if (runState === 'idle') setSimT(0)
+  }, [scenarioId, runState])
+
+  const showTimes = bothDone || runState === 'finished' || reduced
+
+  return (
+    <aside
+      className="chapter-reveal min-w-0 overflow-x-hidden border-t border-aero-ivory/10 pt-8 lg:border-t-0 lg:border-l lg:border-aero-ivory/10 lg:pt-0 lg:pl-8"
+      data-testid="nurburgring-lap-sim"
+      aria-label="Simulare tur Nürburgring — VI-Driver vs Pilot Uman DIL"
+    >
+      <p className="font-ui text-[10px] font-medium tracking-[0.55px] text-aero-mist/45 uppercase">
+        Simulare tur · Nordschleife
+      </p>
+      <h3 className="font-display mt-3 text-[clamp(1.15rem,2vw,1.45rem)] leading-[1.2] font-normal tracking-normal text-aero-ivory">
+        VI-Driver vs Pilot Uman DIL
+      </h3>
+      <p className="font-ui mt-3 text-[13px] leading-relaxed tracking-[0.35px] text-aero-mist/80 md:text-sm">
+        Două mașini pe același traseu. Zonele roșii încetinesc; zonele verzi
+        accelerează (DRS). Alege un scenariu DIL și rulează turul.
+      </p>
+
+      {/* Scenario picker */}
+      <div
+        className="mt-6 flex flex-col gap-2"
+        role="tablist"
+        aria-label="Scenarii DIL"
+        data-testid="nurb-scenario-list"
+      >
+        {LAP_SCENARIOS.map((s) => {
+          const active = s.id === scenarioId
+          return (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              data-testid={`nurb-scenario-${s.id}`}
+              onClick={() => selectScenario(s.id)}
+              className={`font-ui w-full border px-3 py-2.5 text-left text-[12px] tracking-[0.35px] transition-colors ${
+                active
+                  ? 'border-aero-amr bg-aero-amr/20 text-aero-ivory'
+                  : 'border-aero-ivory/12 bg-transparent text-aero-mist/80 hover:border-aero-ivory/25 hover:text-aero-ivory'
+              }`}
+            >
+              <span className="block font-medium tracking-[0.4px]">
+                {s.label}
+              </span>
+              <span className="mt-1 block text-[11px] text-aero-mist/55">
+                <span style={{ color: CAR_COLORS.vi }}>
+                  {formatLapTime(s.viTimeS)}
+                </span>
+                {' · '}
+                <span style={{ color: CAR_COLORS.dil }}>
+                  {formatLapTime(s.dilTimeS)}
+                </span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Controls */}
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-testid="nurb-run"
+          onClick={startRun}
+          className="font-ui border border-aero-lime/50 bg-aero-lime/10 px-4 py-2 text-[11px] font-medium tracking-[0.55px] text-aero-lime uppercase transition-colors hover:bg-aero-lime/20"
+        >
+          {runState === 'running'
+            ? 'Repornește'
+            : runState === 'finished'
+              ? 'Repornește'
+              : 'Rulează turul'}
+        </button>
+        <span
+          className="font-ui text-[11px] tracking-[0.4px] text-aero-mist/50"
+          data-testid="nurb-run-state"
+          data-state={runState}
+        >
+          {reduced
+            ? 'Mișcare redusă — timpi afișați la rulare'
+            : runState === 'running'
+              ? `Tur în curs · ~${ANIM_DURATION_S}s`
+              : runState === 'finished'
+                ? 'Tur finalizat'
+                : 'În așteptare'}
+        </span>
+      </div>
+
+      {/* Track stage */}
+      <div
+        className="nurb-track-stage relative mt-6 max-w-full overflow-hidden bg-aero-ink"
+        data-testid="nurb-track-stage"
+      >
+        {/* PCB-ish atmosphere */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          aria-hidden
+          style={{
+            backgroundImage: `
+              radial-gradient(ellipse 70% 50% at 70% 30%, rgb(0 102 94 / 0.18), transparent 60%),
+              linear-gradient(rgb(248 247 244 / 0.03) 1px, transparent 1px),
+              linear-gradient(90deg, rgb(248 247 244 / 0.03) 1px, transparent 1px)
+            `,
+            backgroundSize: 'auto, 28px 28px, 28px 28px',
+          }}
+        />
+
+        <svg
+          viewBox="0 0 840 620"
+          className="relative z-[1] h-auto w-full"
+          role="img"
+          aria-label="Traseu Nordschleife — vedere de sus"
+          data-testid="nurb-track-svg"
+        >
+          <title>Nürburgring Nordschleife — simulare duală</title>
+
+          {/* Soft track glow */}
+          <path
+            d={NORDSCHLEIFE_PATH}
+            fill="none"
+            stroke="rgb(248 247 244 / 0.08)"
+            strokeWidth={14}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+
+          {/* Zone highlights */}
+          <ZoneStrokes pathRef={pathRef} />
+
+          {/* Main track line */}
+          <path
+            ref={pathRef}
+            d={NORDSCHLEIFE_PATH}
+            fill="none"
+            stroke="rgb(248 247 244 / 0.72)"
+            strokeWidth={2.25}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            data-testid="nurb-track-path"
+          />
+
+          {/* Start / Finish mark */}
+          <g transform="translate(175 555)" data-testid="nurb-start-finish">
+            <line
+              x1={-10}
+              y1={8}
+              x2={10}
+              y2={-8}
+              stroke="#c4df00"
+              strokeWidth={2}
+            />
+            <text
+              x={14}
+              y={16}
+              fill="rgb(196 223 0 / 0.75)"
+              fontSize={11}
+              fontFamily="AstonMartinSans, sans-serif"
+              letterSpacing={0.6}
+            >
+              Start / Finish
+            </text>
+          </g>
+
+          {/* Landmark ticks */}
+          <text
+            x={620}
+            y={545}
+            fill="rgb(47 158 106 / 0.9)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Döttinger Höhe
+          </text>
+          <text
+            x={200}
+            y={115}
+            fill="rgb(47 158 106 / 0.85)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Flugplatz
+          </text>
+          <text
+            x={300}
+            y={48}
+            fill="rgb(196 74 58 / 0.85)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Aremberg
+          </text>
+          <text
+            x={700}
+            y={300}
+            fill="rgb(196 74 58 / 0.85)"
+            fontSize={10}
+            fontFamily="AstonMartinSans, sans-serif"
+          >
+            Pflanzgarten
+          </text>
+
+          <CarDot
+            pathRef={pathRef}
+            progress={viProgress}
+            color={CAR_COLORS.vi}
+            label="VI-Driver"
+            testId="nurb-car-vi"
+          />
+          <CarDot
+            pathRef={pathRef}
+            progress={dilProgress}
+            color={CAR_COLORS.dil}
+            label="Pilot Uman DIL"
+            testId="nurb-car-dil"
+          />
+        </svg>
+      </div>
+
+      {/* Legend + live / final times */}
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ background: CAR_COLORS.vi }}
+          />
+          VI-Driver
+        </span>
+        <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ background: CAR_COLORS.dil }}
+          />
+          Pilot Uman DIL
+        </span>
+        <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
+          <span className="inline-block h-1.5 w-4 bg-[#c44a3a]" />
+          Zone frânare
+        </span>
+        <span className="font-ui flex items-center gap-2 text-[11px] tracking-[0.4px] text-aero-mist/65">
+          <span className="inline-block h-1.5 w-4 bg-[#2f9e6a]" />
+          Zone accelerație / DRS
+        </span>
+      </div>
+
+      <div
+        className="mt-5 grid grid-cols-2 gap-4 border-t border-aero-ivory/10 pt-4"
+        data-testid="nurb-times"
+        data-finished={showTimes ? 'true' : 'false'}
+      >
+        <div>
+          <p className="font-ui text-[10px] tracking-[0.55px] text-aero-mist/45 uppercase">
+            VI-Driver
+          </p>
+          <p
+            className="font-display mt-1 text-xl tracking-normal"
+            style={{ color: CAR_COLORS.vi }}
+            data-testid="nurb-time-vi"
+          >
+            {showTimes || viDone
+              ? formatLapTime(scenario.viTimeS)
+              : runState === 'running'
+                ? formatLapTime(Math.min(simT, scenario.viTimeS))
+                : '—'}
+          </p>
+        </div>
+        <div>
+          <p className="font-ui text-[10px] tracking-[0.55px] text-aero-mist/45 uppercase">
+            Pilot Uman DIL
+          </p>
+          <p
+            className="font-display mt-1 text-xl tracking-normal"
+            style={{ color: CAR_COLORS.dil }}
+            data-testid="nurb-time-dil"
+          >
+            {showTimes || dilDone
+              ? formatLapTime(scenario.dilTimeS)
+              : runState === 'running'
+                ? formatLapTime(Math.min(simT, scenario.dilTimeS))
+                : '—'}
+          </p>
+        </div>
+      </div>
+    </aside>
+  )
+}

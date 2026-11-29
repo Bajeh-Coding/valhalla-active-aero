@@ -46,8 +46,10 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
       },
       {
         root: null,
-        rootMargin: '-20% 0px -45% 0px',
-        threshold: [0.15, 0.35, 0.55],
+        // Tall Cap 5/6 rails need low thresholds so scroll-spy still lights
+        // the active number when only a fraction of the section is on screen.
+        rootMargin: '-18% 0px -48% 0px',
+        threshold: [0, 0.05, 0.12, 0.25, 0.4],
       },
     )
 
@@ -119,6 +121,7 @@ export function MockupTalk({ ready = false }: MockupTalkProps) {
     section.querySelectorAll('.chapter-reveal').forEach((el) => {
       el.classList.add('is-revealed')
     })
+    setActiveId(id)
     section.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
 

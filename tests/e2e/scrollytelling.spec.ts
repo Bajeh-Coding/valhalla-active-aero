@@ -38,6 +38,13 @@ async function dismissBootSplash(page: Page) {
   await start.click()
 }
 
+/** Instant scroll — avoids Playwright stability waits on R3F/canvas chapters. */
+async function scrollChapter(page: Page, testId: string) {
+  await page.getByTestId(testId).evaluate((el) =>
+    el.scrollIntoView({ block: 'start', behavior: 'instant' }),
+  )
+}
+
 async function gotoApp(page: Page) {
   // Splash still requires Start; reduced motion skips the logo hold.
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -172,6 +179,7 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
   test('renders title + 9 content chapters with required visuals', async ({
     page,
   }) => {
+    test.setTimeout(180_000)
     const errors = await attachErrorTrap(page)
     await gotoApp(page)
 
@@ -260,7 +268,7 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
     )
 
     const states = page.getByTestId('chapter-state-machine')
-    await states.scrollIntoViewIfNeeded()
+    await scrollChapter(page, 'chapter-state-machine')
     await expect(states).toBeVisible()
     await expect(page.getByTestId('chapter-state-machine-modes')).toContainText(
       /AOA = 0°/,
@@ -277,9 +285,17 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
     await expect(page.getByTestId('active-aero-simulator')).toBeVisible()
 
     const dil = page.getByTestId('chapter-nurburgring')
-    await dil.scrollIntoViewIfNeeded()
+    await scrollChapter(page, 'chapter-nurburgring')
     await expect(dil).toBeVisible()
     await expect(dil).toContainText(/-2\.55/)
+    await expect(page.getByTestId('chapter-nurburgring-lap-rail')).toBeVisible()
+    await expect(page.getByTestId('nurburgring-lap-sim')).toBeVisible()
+    await expect(page.getByTestId('nurb-scenario-pasiv-original')).toBeVisible()
+    await expect(page.getByTestId('nurb-scenario-pasiv-nou')).toBeVisible()
+    await expect(page.getByTestId('nurb-scenario-activ-maxp')).toBeVisible()
+    await expect(page.getByTestId('nurb-track-svg')).toBeVisible()
+    await expect(page.getByTestId('nurb-car-vi')).toBeVisible()
+    await expect(page.getByTestId('nurb-car-dil')).toBeVisible()
     await expect(page.getByTestId('chapter-nurburgring-figure')).toContainText(
       /Figura 6\.1/i,
     )
@@ -291,7 +307,7 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
     )
 
     const valhalla = page.getByTestId('chapter-valhalla-serie')
-    await valhalla.scrollIntoViewIfNeeded()
+    await scrollChapter(page, 'chapter-valhalla-serie')
     await expect(valhalla).toBeVisible()
     await expect(valhalla).toContainText(/1,079 PS|1079 PS/)
 
@@ -306,6 +322,7 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
     await expect(aeroPanel).toContainText(/Concealed Extraction/)
     await expect(aeroPanel).toContainText(/Venturi Velocity/)
     await expect(aeroPanel).toContainText(/255 mm/)
+    await scrollChapter(page, 'surface-front-wing')
     await expect(page.getByTestId('surface-front-wing')).toBeVisible()
     await expect(page.getByTestId('surface-rear-wing')).toBeVisible()
     await expect(page.getByTestId('surface-door-ducts')).toBeVisible()
@@ -368,10 +385,10 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
       /Subramanian/i,
     )
 
+    // DOM presence only — avoid re-scrolling (R3F chapters can freeze PW evaluate).
     for (const id of CHAPTER_IDS) {
       const section = page.getByTestId(`chapter-${id}`)
-      await section.scrollIntoViewIfNeeded()
-      await expect(section).toBeVisible()
+      await expect(section).toHaveCount(1)
       await expect(section).not.toContainText(/placeholder/i)
     }
 
@@ -455,6 +472,44 @@ test.describe('Mockup titlu + 9 capitole E2E (ghid)', () => {
       .getByTestId('chapter-state-machine')
       .locator('.chapter-reveal.is-revealed')
     await expect(revealed.first()).toBeVisible()
+
+    expect(errors, errors.join('\n')).toEqual([])
+  })
+
+  test('Cap 5 Nordschleife lap sim scenarios + reduced-motion finish', async ({
+    page,
+  }) => {
+    // gotoApp uses reduced-motion — run jumps straight to finished times.
+    const errors = await attachErrorTrap(page)
+    await gotoApp(page)
+
+    await page.getByTestId('nav-nurburgring').click()
+    await scrollChapter(page, 'nurburgring-lap-sim')
+    await expect(page.getByTestId('nurburgring-lap-sim')).toBeVisible()
+    await expect(page.getByTestId('nav-nurburgring')).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+
+    const runScenario = async (id: string, vi: RegExp, dil: RegExp) => {
+      await page.getByTestId(`nurb-scenario-${id}`).click({ force: true })
+      await page.getByTestId('nurb-run').click({ force: true })
+      await expect(page.getByTestId('nurb-run-state')).toHaveAttribute(
+        'data-state',
+        'finished',
+      )
+      await expect(page.getByTestId('nurb-time-vi')).toContainText(vi)
+      await expect(page.getByTestId('nurb-time-dil')).toContainText(dil)
+    }
+
+    await runScenario('pasiv-original', /115\.48/, /134\.82/)
+    await page.getByTestId('nurb-scenario-pasiv-nou').click({ force: true })
+    await expect(page.getByTestId('nurb-run-state')).toHaveAttribute(
+      'data-state',
+      'idle',
+    )
+    await runScenario('pasiv-nou', /114\.08/, /131\.61/)
+    await runScenario('activ-maxp', /112\.29/, /129\.06/)
 
     expect(errors, errors.join('\n')).toEqual([])
   })

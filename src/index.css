@@ -52,6 +52,7 @@ html,
 body,
 #root {
   min-height: 100%;
+  overflow-x: clip;
 }
 
 html {
@@ -306,6 +307,13 @@ input[type="range"].aero-range::-moz-range-thumb {
 /* Cap 09 — Valhalla 3D stage shell */
 .valhalla-stage {
   background: #05070a;
+}
+
+/* Cap 5 — Nordschleife lap sim stage */
+.nurb-track-stage {
+  background:
+    radial-gradient(ellipse 80% 60% at 65% 35%, rgb(0 102 94 / 0.12), transparent 55%),
+    #0b0e14;
 }
 
 /* Cap 05 — state diagram (Variant A mode cards) */
