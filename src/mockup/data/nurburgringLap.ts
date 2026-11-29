@@ -1,7 +1,10 @@
 /**
  * Cap 5 — Nürburgring dual-car lap simulation anchors.
- * Lap times: guide Slide 6 / Figura 6.1 (exact). Topology: authentic Nordschleife path (Wikimedia Pitlane02 CC BY-SA).
- * Brake (red) / DRS (green) zones mapped to classic sectors; zone glow calibrated from zones-reference.png.
+ * Lap times: guide Slide 6 / Figura 6.1 (exact).
+ * Topology + racing line: schematic offset from traced Nordschleife silhouette,
+ * biased toward apex/exit using Full Grip Motorsport Nürburgring 24h track guide
+ * (https://www.fullgripmotorsport.com/academy/trackguides/nurburgring_24h).
+ * Brake / DRS zones mapped to Full Grip sector notes (T20–T169 + Döttinger).
  */
 
 export type LapScenarioId = 'pasiv-original' | 'pasiv-nou' | 'activ-maxp'
@@ -82,212 +85,212 @@ export interface TrackZoneCallout {
 }
 
 /**
- * Progress zones clockwise from Start/Finish on OUR traced SVG centerline.
+ * Progress zones on the Cap 5 racing-line path, clockwise from S/F.
  *
- * Remapped 2026-11-29 by sampling NORDSCHLEIFE_PATH vertices against named
- * Nordschleife sectors (Hatzenbach → Flugplatz/Schwedenkreuz → Aremberg →
- * Fuchsröhre → Adenauer Forst → Wehrseifen → Bergwerk → Kesselchen/Klostertal →
- * Karussell → Brünnchen/Pflanzgarten → Galgenkopf → Döttinger Höhe →
- * Tiergarten/Hohenrain). Earlier ranges were evenly guessed and sat on the
- * wrong geometry (e.g. “Aremberg” painted on the Flugplatz lobe).
+ * Source: Full Grip Motorsport — Nürburgring 24h Track Guide
+ * https://www.fullgripmotorsport.com/academy/trackguides/nurburgring_24h
  *
- * These are schematic didactic overlays — not telemetry-grade brake markers.
- * Cars follow the SVG centerline; we do NOT simulate an optimized racing line
- * (apex clipping). Kesselchen is short on this silhouette because the uphill
- * run is compressed in the path art.
+ * Mapped to Nordschleife turns T20–T169 (+ Döttinger Höhe / Tiergarten finish).
+ * Cap 5 art is Nordschleife-focused (not the full 24h GP+Nordschleife loop);
+ * GP Turn 1 / Veedol from that guide are out of scope for this SVG.
+ *
+ * Honest limits: schematic silhouette; climb Bergwerk→Karussell is compressed;
+ * brake marks are sector bands, not exact 50m/100m boards.
  */
 export const TRACK_ZONES: readonly TrackZone[] = [
   {
-    id: 'nordkehre',
+    id: 'hatzenbach-entry',
     kind: 'brake',
     start: 0.0,
-    end: 0.03,
-    label: 'Nordkehre',
+    end: 0.04,
+    label: 'Hatzenbach entry (FG T20)',
     intensity: 1.05,
   },
   {
-    id: 'hatzenbach',
+    id: 'hatzenbach-hocheichen',
     kind: 'neutral',
-    start: 0.03,
-    end: 0.08,
-    label: 'Hatzenbach',
+    start: 0.04,
+    end: 0.1,
+    label: 'Hatzenbach / Hocheichen',
   },
   {
     id: 'flugplatz-schwedenkreuz',
     kind: 'drs',
-    start: 0.08,
-    end: 0.31,
-    label: 'Flugplatz / Schwedenkreuz',
-    intensity: 1.15,
+    start: 0.1,
+    end: 0.33,
+    label: 'Flugplatz / Schwedenkreuz (FG T40–T50)',
+    intensity: 1.2,
   },
   {
     id: 'aremberg',
     kind: 'brake',
-    start: 0.31,
-    end: 0.36,
-    label: 'Aremberg',
-    intensity: 1.2,
+    start: 0.33,
+    end: 0.38,
+    label: 'Aremberg (FG T60)',
+    intensity: 1.25,
   },
   {
     id: 'fuchsroehre',
     kind: 'neutral',
-    start: 0.36,
-    end: 0.42,
-    label: 'Fuchsröhre',
+    start: 0.38,
+    end: 0.44,
+    label: 'Fuchsröhre (FG T70)',
   },
   {
     id: 'adenauer-forst',
     kind: 'brake',
-    start: 0.42,
-    end: 0.5,
-    label: 'Adenauer Forst',
-    intensity: 1.2,
+    start: 0.44,
+    end: 0.52,
+    label: 'Adenauer Forst (FG T80)',
+    intensity: 1.25,
   },
   {
     id: 'metzgesfeld-kallenhard',
     kind: 'neutral',
-    start: 0.5,
-    end: 0.54,
-    label: 'Metzgesfeld / Kallenhard',
+    start: 0.52,
+    end: 0.56,
+    label: 'Metzgesfeld / Kallenhard (FG T90–T100)',
   },
   {
-    id: 'wehrseifen-exmuehle',
+    id: 'wehrseifen',
     kind: 'brake',
-    start: 0.54,
-    end: 0.58,
-    label: 'Wehrseifen / Ex-Mühle',
-    intensity: 1.15,
+    start: 0.56,
+    end: 0.6,
+    label: 'Wehrseifen (FG T110)',
+    intensity: 1.2,
+  },
+  {
+    id: 'breidscheid',
+    kind: 'neutral',
+    start: 0.6,
+    end: 0.615,
+    label: 'Breidscheid (FG T120)',
   },
   {
     id: 'bergwerk',
-    kind: 'neutral',
-    start: 0.58,
-    end: 0.61,
-    label: 'Bergwerk',
+    kind: 'brake',
+    start: 0.615,
+    end: 0.64,
+    label: 'Bergwerk (FG T130)',
+    intensity: 1.3,
   },
   {
-    id: 'kesselchen-klostertal',
+    id: 'kesselchen-climb',
     kind: 'drs',
-    start: 0.61,
-    end: 0.64,
-    label: 'Kesselchen / Klostertal',
+    start: 0.64,
+    end: 0.66,
+    label: 'Kesselchen climb → Karussell',
     intensity: 1.05,
   },
   {
     id: 'karussell-hohe-acht',
     kind: 'brake',
-    start: 0.64,
-    end: 0.7,
-    label: 'Karussell / Hohe Acht',
+    start: 0.66,
+    end: 0.74,
+    label: 'Karussell / Hohe Acht (FG T140–T150)',
     intensity: 1.25,
   },
   {
-    id: 'wippermann',
-    kind: 'neutral',
-    start: 0.7,
-    end: 0.75,
-    label: 'Wippermann / Eschbach',
-  },
-  {
-    id: 'brunnchen-pflanzgarten',
-    kind: 'brake',
-    start: 0.75,
+    id: 'pflanzgarten',
+    kind: 'drs',
+    start: 0.74,
     end: 0.82,
-    label: 'Brünnchen / Pflanzgarten',
-    intensity: 1.2,
+    label: 'Pflanzgarten (FG T160 — bravery / push)',
+    intensity: 1.15,
   },
   {
-    id: 'schwalbenschwanz-galgenkopf',
-    kind: 'neutral',
+    id: 'schwalben-galgenkopf',
+    kind: 'brake',
     start: 0.82,
-    end: 0.86,
-    label: 'Schwalbenschwanz / Galgenkopf',
+    end: 0.875,
+    label: 'Schwalbenschwanz / Galgenkopf (FG T165–T169)',
+    intensity: 1.15,
   },
   {
     id: 'doettinger',
     kind: 'drs',
-    start: 0.86,
-    end: 0.935,
-    label: 'Döttinger Höhe',
-    intensity: 1.35,
+    start: 0.875,
+    end: 0.94,
+    label: 'Döttinger Höhe (FG overtaking straight)',
+    intensity: 1.4,
   },
   {
     id: 'tiergarten-hohenrain',
     kind: 'brake',
-    start: 0.935,
+    start: 0.94,
     end: 1.0,
     label: 'Tiergarten / Hohenrain',
     intensity: 1.25,
   },
 ] as const
 
-/** Pro mode labels — coordinates sampled near zone midpoints on the SVG path. */
+/** Pro mode labels — midpoints on the racing-line path. */
 export const TRACK_ZONE_CALLOUTS: readonly TrackZoneCallout[] = [
   {
     zoneId: 'flugplatz-schwedenkreuz',
     shortLabel: 'Flugplatz push',
-    x: 198,
-    y: 470,
+    x: 210,
+    y: 455,
     kind: 'drs',
     anchor: 'start',
   },
   {
     zoneId: 'aremberg',
     shortLabel: 'Aremberg brake',
-    x: 168,
-    y: 320,
+    x: 170,
+    y: 308,
     kind: 'brake',
     anchor: 'end',
   },
   {
     zoneId: 'adenauer-forst',
     shortLabel: 'AF brake',
-    x: 248,
-    y: 118,
+    x: 252,
+    y: 102,
     kind: 'brake',
     anchor: 'start',
   },
   {
-    zoneId: 'wehrseifen-exmuehle',
+    zoneId: 'wehrseifen',
     shortLabel: 'Wehrseifen brake',
-    x: 414,
-    y: 28,
+    x: 430,
+    y: 30,
     kind: 'brake',
   },
   {
-    zoneId: 'kesselchen-klostertal',
-    shortLabel: 'Kesselchen push',
-    x: 512,
-    y: 92,
-    kind: 'drs',
+    zoneId: 'bergwerk',
+    shortLabel: 'Bergwerk brake',
+    x: 500,
+    y: 88,
+    kind: 'brake',
   },
   {
     zoneId: 'karussell-hohe-acht',
     shortLabel: 'Karussell brake',
-    x: 590,
-    y: 108,
+    x: 592,
+    y: 104,
     kind: 'brake',
   },
   {
-    zoneId: 'brunnchen-pflanzgarten',
-    shortLabel: 'Pflanzgarten brake',
+    zoneId: 'pflanzgarten',
+    shortLabel: 'Pflanzgarten push',
     x: 640,
-    y: 236,
-    kind: 'brake',
+    y: 214,
+    kind: 'drs',
     anchor: 'start',
   },
   {
     zoneId: 'doettinger',
     shortLabel: 'Dottinger push',
-    x: 468,
-    y: 352,
+    x: 448,
+    y: 358,
     kind: 'drs',
   },
   {
     zoneId: 'tiergarten-hohenrain',
     shortLabel: 'Hohenrain brake',
     x: 360,
-    y: 430,
+    y: 432,
     kind: 'brake',
     anchor: 'start',
   },
@@ -303,30 +306,57 @@ export const CAR_COLORS = {
 } as const
 
 /**
- * Nordschleife path traced from user-provided reference map
- * (Nürburgring Nordschleife km layout image) and fit to viewBox 840x620.
- * Includes the characteristic lower GP-link tail and long Döttinger diagonal.
+ * Cap 5 racing-line path: traced Nordschleife silhouette with curvature-based
+ * apex/exit offset (schematic). Not a surveyed GPS racing line — tuned so the
+ * car trajectory reads as a racing line vs a dead centerline, guided by Full Grip
+ * sector intent. ViewBox 840×620.
  */
 export const NORDSCHLEIFE_PATH =
-  'M 347.00 448.50 L 329.00 450.25 L 318.50 453.25 L 311.25 451.00 L 300.75 459.00 L 290.50' +
-  ' 464.25 L 277.50 474.00 L 267.25 478.50 L 263.50 482.00 L 254.75 486.75 L 243.00 485.75 L' +
-  ' 225.00 513.50 L 229.75 535.00 L 232.25 548.00 L 204.25 563.00 L 180.00 580.50 L 166.75' +
-  ' 584.25 L 161.00 578.75 L 163.75 571.00 L 164.25 563.75 L 181.25 547.00 L 191.50 524.75 L' +
-  ' 205.75 494.25 L 210.00 483.00 L 199.50 472.25 L 196.75 460.75 L 230.75 430.25 L 271.25' +
-  ' 421.00 L 307.25 412.00 L 315.25 406.00 L 293.25 407.25 L 268.00 405.00 L 247.75 389.75 L' +
-  ' 244.50 381.25 L 239.00 379.25 L 203.25 348.25 L 191.25 329.00 L 195.50 305.00 L 191.00' +
-  ' 298.00 L 195.75 278.50 L 183.75 235.25 L 180.50 215.50 L 197.50 202.50 L 208.25 187.00 L' +
-  ' 216.00 186.75 L 228.50 178.25 L 243.25 154.75 L 276.25 122.50 L 286.00 108.75 L 277.75' +
-  ' 98.00 L 270.50 95.00 L 278.75 74.00 L 284.25 70.75 L 291.00 69.75 L 302.00 54.00 L' +
-  ' 308.75 55.00 L 329.50 66.75 L 339.00 64.00 L 358.75 62.00 L 373.25 48.50 L 393.25 43.25' +
-  ' L 417.75 37.00 L 430.75 41.00 L 430.75 61.00 L 436.00 76.00 L 447.75 83.50 L 477.25' +
-  ' 90.25 L 513.00 107.00 L 532.50 112.75 L 546.50 107.00 L 564.25 102.75 L 576.50 106.50 L' +
-  ' 576.75 118.50 L 588.00 120.50 L 610.75 99.00 L 633.50 90.50 L 647.25 106.50 L 662.00' +
-  ' 119.50 L 664.50 140.00 L 675.25 167.75 L 665.50 175.75 L 654.25 181.25 L 642.25 180.75 L' +
-  ' 632.25 204.75 L 621.75 216.00 L 621.25 223.75 L 608.50 226.75 L 595.75 237.50 L 584.75' +
-  ' 246.25 L 557.25 249.50 L 539.25 246.25 L 536.00 248.75 L 542.00 257.50 L 549.25 275.00 L' +
-  ' 547.25 286.75 L 537.75 291.25 L 526.00 300.25 L 486.25 323.25 L 422.25 353.25 L 404.25' +
-  ' 363.25 L 409.25 367.75 L 399.75 368.25 L 336.00 425.00 L 319.00 448.50 Z'
+  'M 346.88 447.26 L 328.35 454.96 L 306.49 450.37 L 303.10 74.00 L 306.13 448.67 L 310.66 ' +
+  '438.56 L 299.39 418.82 L 297.82 408.85 L 298.39 358.82 L 297.21 308.84 L 296.03 258.85 L ' +
+  '294.85 208.87 L 293.67 158.88 L 292.49 108.89 L 291.29 58.91 L 290.44 41.09 L 288.60 91.06 ' +
+  'L 287.14 141.03 L 285.70 191.01 L 284.25 240.99 L 282.80 290.97 L 281.35 340.95 L 279.91 ' +
+  '390.93 L 275.18 440.81 L 263.65 460.49 L 268.37 466.55 L 265.34 486.59 L 254.29 484.95 L ' +
+  '219.22 492.76 L 220.28 506.40 L 227.79 518.77 L 221.32 80.00 L 213.82 556.98 L 206.24 ' +
+  '563.69 L 195.08 582.28 L 166.15 584.78 L 162.66 572.09 L 178.77 551.70 L 178.08 531.71 L ' +
+  '177.64 481.71 L 176.45 431.72 L 175.26 381.74 L 174.07 331.75 L 172.88 281.77 L 171.69 ' +
+  '231.78 L 170.49 181.79 L 169.30 131.81 L 168.29 82.00 L 166.33 31.85 L 166.15 68.16 L ' +
+  '165.79 118.16 L 165.27 168.15 L 164.75 218.15 L 164.23 268.15 L 163.71 318.14 L 163.19 ' +
+  '368.14 L 162.67 14.00 L 162.15 468.14 L 161.39 518.13 L 169.86 568.22 L 166.88 560.87 L ' +
+  '175.96 555.84 L 178.54 545.72 L 191.59 496.62 L 194.32 487.94 L 205.20 487.52 L 201.39 ' +
+  '477.66 L 187.10 470.27 L 187.81 446.32 L 204.88 450.37 L 216.16 447.97 L 226.90 422.55 L ' +
+  '235.34 373.12 L 240.81 323.41 L 245.49 273.63 L 250.18 85.00 L 254.87 174.07 L 259.55 ' +
+  '124.29 L 264.24 74.51 L 269.47 24.78 L 271.61 4.90 L 271.01 5.20 L 273.01 25.10 L 277.80 ' +
+  '74.87 L 282.15 124.68 L 286.50 49.00 L 290.85 224.30 L 295.20 274.11 L 299.55 323.92 L ' +
+  '306.29 363.49 L 304.73 373.66 L 280.50 405.89 L 325.30 433.42 L 312.11 378.71 L 293.76 ' +
+  '406.41 L 283.95 404.04 L 273.68 406.52 L 265.66 401.12 L 259.33 392.90 L 250.97 389.21 L ' +
+  '237.23 375.34 L 227.20 371.65 L 222.17 362.18 L 205.94 350.38 L 196.66 332.82 L 194.53 ' +
+  '325.62 L 196.31 315.78 L 191.71 285.53 L 194.48 235.48 L 193.74 49.00 L 193.00 135.49 L ' +
+  '192.26 85.50 L 191.53 35.51 L 191.24 14.49 L 192.10 64.48 L 192.95 114.47 L 193.81 47.00 L ' +
+  '194.66 214.46 L 193.21 264.49 L 190.86 242.55 L 191.00 222.84 L 186.18 221.19 L 194.40 ' +
+  '200.67 L 200.89 193.11 L 215.34 180.39 L 226.38 167.57 L 246.30 157.63 L 262.87 131.66 L ' +
+  '276.63 117.83 L 281.55 91.86 L 279.33 41.89 L 275.51 12.09 L 279.48 8.27 L 278.53 48.31 L ' +
+  '275.20 58.09 L 254.19 86.57 L 273.65 93.19 L 274.01 82.59 L 283.12 60.59 L 285.79 57.50 L ' +
+  '301.06 56.65 L 306.87 60.40 L 315.98 64.61 L 347.06 71.27 L 355.90 61.57 L 370.46 48.14 L ' +
+  '400.51 43.61 L 406.79 27.76 L 425.97 15.93 L 445.75 31.84 L 424.36 60.40 L 414.53 75.22 L ' +
+  '423.01 100.39 L 461.39 105.61 L 472.77 86.90 L 467.82 73.20 L 462.66 59.40 L 463.33 48.54 ' +
+  'L 452.08 20.46 L 501.21 17.52 L 502.12 28.03 L 494.23 42.38 L 493.52 64.50 L 498.15 73.39 ' +
+  'L 513.98 88.31 L 511.43 123.86 L 520.82 127.37 L 544.14 106.80 L 571.90 107.28 L 580.71 ' +
+  '123.25 L 601.58 130.06 L 603.55 103.02 L 616.40 79.83 L 632.95 86.35 L 637.10 97.57 L ' +
+  '644.77 104.66 L 659.31 102.81 L 662.90 93.41 L 655.88 81.24 L 658.07 14.00 L 662.47 51.39 ' +
+  'L 659.03 58.31 L 663.42 88.20 L 664.46 108.18 L 672.67 127.96 L 671.12 136.51 L 664.38 ' +
+  '148.83 L 689.26 174.63 L 681.28 189.63 L 663.69 185.30 L 650.93 181.84 L 639.42 191.79 L ' +
+  '633.29 200.06 L 622.11 202.51 L 613.70 215.29 L 620.09 228.13 L 621.34 243.50 L 617.31 ' +
+  '251.22 L 574.23 236.26 L 574.99 226.20 L 586.84 215.58 L 593.38 185.20 L 590.46 135.28 L ' +
+  '587.76 85.35 L 585.21 45.43 L 584.25 47.00 L 580.87 64.39 L 573.86 113.91 L 567.78 163.54 ' +
+  'L 561.22 213.11 L 561.42 223.20 L 568.69 234.17 L 567.33 244.08 L 553.14 253.18 L 543.16 ' +
+  '252.63 L 531.19 253.26 L 539.77 258.85 L 565.42 279.22 L 555.81 301.02 L 530.55 296.67 L ' +
+  '522.67 302.92 L 511.30 303.23 L 503.04 308.93 L 478.30 325.82 L 459.56 332.97 L 444.24 ' +
+  '347.41 L 441.81 365.78 L 411.25 371.29 L 399.19 346.89 L 421.16 325.66 L 420.53 65.00 L ' +
+  '416.36 245.80 L 413.62 195.88 L 410.88 145.95 L 408.15 96.03 L 405.07 46.12 L 404.74 53.86 ' +
+  'L 405.40 103.86 L 406.13 85.00 L 406.86 203.85 L 407.59 253.84 L 408.29 303.84 L 410.05 ' +
+  '343.82 L 405.45 353.89 L 402.34 362.07 L 388.11 380.09 L 381.61 387.83 L 364.92 399.16 L ' +
+  '349.76 427.25 L 340.00 429.40 L 317.49 425.46 L 321.21 472.95 L 331.21 470.57 Z'
 
 
 export function getScenario(id: LapScenarioId): LapScenario {
