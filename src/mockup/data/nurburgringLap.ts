@@ -72,6 +72,15 @@ export interface TrackZone {
   intensity?: number
 }
 
+export interface TrackZoneCallout {
+  zoneId: string
+  shortLabel: string
+  x: number
+  y: number
+  kind: Exclude<TrackZoneKind, 'neutral'>
+  anchor?: 'start' | 'middle' | 'end'
+}
+
 /**
  * Progress zones clockwise from Start/Finish (bottom-left of silhouette).
  * Calibrated against media/nurburgring/zones-reference.png.
@@ -198,6 +207,84 @@ export const TRACK_ZONES: readonly TrackZone[] = [
     end: 1.0,
     label: 'Tiergarten / Hohenrain',
     intensity: 1.15,
+  },
+] as const
+
+/** Pro mode labels placed manually on the traced Nordschleife silhouette. */
+export const TRACK_ZONE_CALLOUTS: readonly TrackZoneCallout[] = [
+  {
+    zoneId: 'tiergarten-entry',
+    shortLabel: 'Tiergarten brake',
+    x: 332,
+    y: 430,
+    kind: 'brake',
+    anchor: 'start',
+  },
+  {
+    zoneId: 'flugplatz',
+    shortLabel: 'Flugplatz push',
+    x: 205,
+    y: 502,
+    kind: 'drs',
+  },
+  {
+    zoneId: 'aremberg',
+    shortLabel: 'Aremberg brake',
+    x: 114,
+    y: 280,
+    kind: 'brake',
+    anchor: 'start',
+  },
+  {
+    zoneId: 'adenauer-forst',
+    shortLabel: 'AF brake',
+    x: 210,
+    y: 176,
+    kind: 'brake',
+    anchor: 'start',
+  },
+  {
+    zoneId: 'wehrseifen-exmuehle',
+    shortLabel: 'Ex-Muhle brake',
+    x: 258,
+    y: 88,
+    kind: 'brake',
+  },
+  {
+    zoneId: 'kesselchen',
+    shortLabel: 'Kesselchen push',
+    x: 458,
+    y: 76,
+    kind: 'drs',
+  },
+  {
+    zoneId: 'karussell-hohe-acht',
+    shortLabel: 'Karussell brake',
+    x: 552,
+    y: 82,
+    kind: 'brake',
+  },
+  {
+    zoneId: 'brunnchen-pflanzgarten',
+    shortLabel: 'Pflanzgarten brake',
+    x: 682,
+    y: 224,
+    kind: 'brake',
+    anchor: 'end',
+  },
+  {
+    zoneId: 'doettinger',
+    shortLabel: 'Dottinger push',
+    x: 532,
+    y: 404,
+    kind: 'drs',
+  },
+  {
+    zoneId: 'tiergarten-finish',
+    shortLabel: 'Hohenrain brake',
+    x: 396,
+    y: 472,
+    kind: 'brake',
   },
 ] as const
 
